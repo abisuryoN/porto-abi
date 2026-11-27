@@ -40,7 +40,9 @@ function App() {
         <TeachingBook />
         <SectionWave color="#060606" />
         <Projects />
+        <SectionWave color="#141414" />
         <CTA />
+        <SectionWave color="#060606" />
       </main>
       <Footer />
     </div>

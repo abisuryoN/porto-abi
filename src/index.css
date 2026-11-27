@@ -65,33 +65,81 @@ img { display: block; max-width: 100%; }
 .page { position: relative; overflow-x: clip; }
 
 /* ======== NAVIGATION: floating pill ======== */
+/* --nav-shrink is 1 while the bar is folded down to the portrait and 0 while it
+   is open. Every size below is a calc() on that one number, so the fold reads as
+   a single movement instead of each rule being written out twice. */
 .navbar {
-  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  --nav-shrink: 0;
+  position: fixed; top: calc(16px + 6px * var(--nav-shrink)); left: 50%;
+  transform: translateX(-50%);
   z-index: 100;
   background: rgba(6, 6, 6, 0.85); backdrop-filter: blur(18px);
   border: 1px solid rgba(255,255,255,0.06);
   border-radius: 999px;
   max-width: calc(100vw - 32px); width: max-content;
-  padding: 0 var(--gap);
+  padding: 0 calc(var(--gap) * (1 - var(--nav-shrink)));
+  transition: padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Scrolled: only the portrait is left. Hovering the disc opens the bar again,
+   and so does tabbing into it, so a keyboard never lands on something hidden. */
+.navbar[data-folded='true'] { --nav-shrink: 1; }
+.navbar[data-folded='true']:hover,
+.navbar[data-folded='true']:focus-within { --nav-shrink: 0; }
+
 .navbar-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: calc(var(--gap) * 1.5); height: 56px; padding: 0 4px;
+  gap: calc(var(--gap) * 1.5);
+  height: calc(56px - 12px * var(--nav-shrink));
+  transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Wordmark as the central pill */
+/* The name in a red pill. Folded, the name slides away and the portrait takes
+   its place, so the pill closes into a disc. */
 .navbar-wordmark {
+  display: inline-flex; align-items: center; flex: none;
   font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 700; font-size: var(--step-small);
-  color: var(--ink); text-decoration: none; white-space: nowrap;
-  padding: 8px 20px;
-  border-radius: var(--radius);
+  text-decoration: none; white-space: nowrap;
+  padding: calc(8px - 5px * var(--nav-shrink)) calc(20px - 17px * var(--nav-shrink));
+  margin-right: calc(12px * (1 - var(--nav-shrink)));
+  border-radius: calc(4px + 995px * var(--nav-shrink));
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s,
+              padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              border-radius 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .navbar-wordmark:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.navbar-avatar {
+  display: block; flex: none; min-width: 0;
+  width: calc(36px * var(--nav-shrink)); height: 36px;
+  border-radius: 50%; object-fit: cover;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.navbar-wordmark-text {
+  /* min-width: 0 or the text's own min-content width keeps the fold from
+     closing the box. The name is gone before the box has clipped it: a word
+     seen cut in half mid-fold reads as a broken bar, not a closing one. */
+  display: block; min-width: 0; overflow: hidden; white-space: nowrap;
+  max-width: calc(var(--nav-text-w, 12rem) * (1 - var(--nav-shrink)));
+  opacity: calc(1 - var(--nav-shrink));
+  transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease-out;
+}
+
+/* Links and actions fold away as one box: the bar keeps a single moving edge
+   instead of every child reflowing on its own. */
+.navbar-reveal {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 0; overflow: hidden;
+  max-width: calc(var(--nav-reveal-w, 36rem) * (1 - var(--nav-shrink)));
+  opacity: calc(1 - var(--nav-shrink));
+  transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease-out;
+}
+.navbar-reveal > * { flex: none; }
 
 /* Nav links as pills */
 .navbar-links {
@@ -139,6 +187,9 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 860px) {
   .navbar { top: 8px; max-width: calc(100vw - 16px); }
+  /* On a phone the bar is already down to its essentials and the menu button has
+     to stay reachable, so nothing folds there. */
+  .navbar[data-folded='true'] { --nav-shrink: 0; }
   .navbar-links { display: none; }
   .navbar-cv { display: none; }
   .navbar-inner { gap: 12px; height: 52px; }
@@ -764,7 +815,9 @@ img { display: block; max-width: 100%; }
 .bk-back-note { font-size: var(--step-small); color: #4a453c; line-height: 1.55; }
 
 /* ======== PROJECTS: one system at a time, its real screen beside the note ======== */
-.projects-section { padding: clamp(48px, 6vw, 80px) 0 clamp(40px, 5vw, 64px); }
+.projects-section {
+  padding: clamp(48px, 6vw, 80px) 0 calc(clamp(40px, 5vw, 64px) + var(--wave-h));
+}
 .projects-head {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
   gap: 16px 48px; margin: 0 0 clamp(28px, 4vw, 48px);
@@ -868,7 +921,13 @@ img { display: block; max-width: 100%; }
 }
 
 /* ======== CTA: the reply card ======== */
-.cta-section { padding: clamp(48px, 6vw, 80px) 0 clamp(48px, 6vw, 72px); }
+/* The closing act sits on its own lighter band. Without it the card, the note
+   and the footer all sat on the same black and read as one undifferentiated
+   field; the step in tone is what tells a reader a new part has begun. */
+.cta-section {
+  background: var(--field);
+  padding: clamp(48px, 6vw, 80px) 0 calc(clamp(48px, 6vw, 72px) + var(--wave-h));
+}
 .cta-layout {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; width: 100%;
 }
@@ -899,9 +958,10 @@ img { display: block; max-width: 100%; }
 @media (min-width: 900px) {
   .cta-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-    gap: clamp(32px, 4vw, 64px); align-items: start;
+    /* The note is short and the card is tall: centred, it reads as a margin on
+       both sides instead of a hole under it. */
+    gap: clamp(32px, 4vw, 64px); align-items: center;
   }
-  .cta-side { padding-top: 10px; }
 }
 
 /* ======== SOCIAL ICON LINKS ======== */
@@ -979,6 +1039,9 @@ img { display: block; max-width: 100%; }
   /* Same for the projects: the next one is simply there. */
   .proj-track { transition: none; }
   .letter-body p, .edu-dot, .book-btn, .cover-open { transition: none; }
+  /* The bar still folds, it just does not travel to get there. */
+  .navbar, .navbar-inner, .navbar-wordmark, .navbar-wordmark-text,
+  .navbar-avatar, .navbar-reveal { transition: none; }
 }
 
 /* ======== WAVES between sections ======== */
@@ -1010,7 +1073,10 @@ img { display: block; max-width: 100%; }
 .shell.cta-layout { padding-inline: var(--gutter); }
 
 /* Floating pill: keep navbar-inner tight, not inheriting big shell gutter */
-.shell.navbar-inner { padding-inline: 4px; width: auto; }
+.shell.navbar-inner {
+  padding-inline: calc(4px * (1 - var(--nav-shrink)));
+  width: auto;
+}
 
 .h2 {
   font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
@@ -1058,7 +1124,7 @@ img { display: block; max-width: 100%; }
 
 /* Navbar wrap */
 .navbar-wrap {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0;
   width: 100%;
 }
 
