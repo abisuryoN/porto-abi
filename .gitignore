@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local design-review artefacts (screenshots, inspection output)
+.taste-skill/

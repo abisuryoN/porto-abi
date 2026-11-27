@@ -1,46 +1,48 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import TeachingGallery from './components/TeachingGallery';
-import ScrollEffectText from './components/ScrollEffectText';
+import Education from './components/Education';
+import Skills from './components/Skills';
+import TeachingBook from './components/TeachingBook';
 import Projects from './components/Projects';
-import { FaWhatsapp } from 'react-icons/fa';
-import { useLanguage } from './context/LanguageContext';
+import CTA from './components/CTA';
+import Footer from './components/Footer';
+
+const WAVE = 'M0 52 C 120 18 240 86 360 52 C 480 18 600 86 720 52 C 840 18 960 86 1080 52 C 1200 18 1320 86 1440 52 L1440 90 L0 90 Z';
+
+/**
+ * The top edge of the section that follows it: the wave is filled with that
+ * section's own ground and pulled up over the section above, so the crests cut
+ * into the colour you are leaving instead of hanging off the colour you left.
+ * It sits still — a moving edge under a page that is being read is a distraction.
+ */
+function SectionWave({ color = '#060606' }) {
+  return (
+    <div className="section-wave" style={{ '--wave-color': color }} aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="currentColor" d={WAVE} />
+      </svg>
+    </div>
+  );
+}
 
 function App() {
-  const { t } = useLanguage();
-
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-blue-500/30 selection:text-blue-200 relative">
+    <div className="page">
       <Navbar />
       <main>
         <Hero />
+        <SectionWave color="#060606" />
         <About />
-        <TeachingGallery />
-        <ScrollEffectText />
+        <Education />
+        <Skills />
+        <SectionWave color="#141414" />
+        <TeachingBook />
+        <SectionWave color="#060606" />
         <Projects />
+        <CTA />
       </main>
-
-      {/* Floating WhatsApp Button */}
-      <a 
-        href="https://wa.me/6285719630624" 
-        target="_blank" 
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-[100] bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] transition-all duration-300 hover:scale-110 flex items-center justify-center group"
-      >
-        <FaWhatsapp size={28} />
-        {/* Tooltip on hover */}
-        <span className="absolute right-16 bg-slate-800 text-sm py-1 px-3 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-          {t.common.chatWa}
-        </span>
-      </a>
-      
-      {/* Footer */}
-      <footer className="py-8 text-center border-t border-slate-900 mt-20 relative z-10">
-        <p className="text-slate-500 text-sm">
-          &copy; {new Date().getFullYear()} Abi Suryo Negoro. {t.common.rights}
-        </p>
-      </footer>
+      <Footer />
     </div>
   );
 }
