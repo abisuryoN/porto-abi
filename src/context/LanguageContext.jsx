@@ -148,18 +148,11 @@ const translations = {
     projects: {
       title: 'Portofolio Proyek',
       subtitle: 'Lima sistem yang dibangun dan di-deploy: absensi sekolah, analisis media sosial, keuangan koperasi, profil perusahaan, dan layanan jasa.',
-      categories: [
-        'Sistem informasi',
-        'Analisis media sosial',
-        'Sistem keuangan',
-        'Profil perusahaan',
-        'Layanan jasa'
-      ],
-      open: 'Buka proyek',
-      close: 'Tutup',
-      tech: 'Teknologi',
-      descLabel: 'Deskripsi',
-      viewSite: 'Buka situs',
+      demo: 'Live Demo',
+      counterOf: 'dari',
+      prevLabel: 'Proyek sebelumnya',
+      nextLabel: 'Proyek berikutnya',
+      shotAlt: 'Tangkapan layar',
       items: [
         {
           title: 'Sistem Informasi Absensi TAAT',
@@ -364,18 +357,11 @@ const translations = {
     projects: {
       title: 'Project Portfolio',
       subtitle: 'Five built and deployed systems: school attendance, social media analysis, cooperative finance, company profile, and professional services.',
-      categories: [
-        'Information system',
-        'Social media analysis',
-        'Finance system',
-        'Company profile',
-        'Professional services'
-      ],
-      open: 'Open project',
-      close: 'Close',
-      tech: 'Technologies',
-      descLabel: 'Description',
-      viewSite: 'View site',
+      demo: 'Live Demo',
+      counterOf: 'of',
+      prevLabel: 'Previous project',
+      nextLabel: 'Next project',
+      shotAlt: 'Screenshot of',
       items: [
         {
           title: 'TAAT School Attendance Information System',
