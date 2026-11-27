@@ -136,6 +136,11 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 .navbar-link:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+/* The link naming the part of the page being read: a wash of the accent, not a
+   solid fill. The bar is a quiet object, and one tinted chip says where you are
+   without becoming the loudest thing on the screen. */
+.navbar-link[aria-current] { color: var(--ink); background: rgba(196, 30, 58, 0.2); }
+.navbar-link[aria-current]:hover { background: rgba(196, 30, 58, 0.3); }
 
 /* Action buttons in pill style */
 .navbar-actions {
@@ -1181,6 +1186,9 @@ img { display: block; max-width: 100%; }
   padding: 12px 0;
 }
 .mobile-menu-nav a:hover { color: var(--accent); }
+/* On a phone the overlay is the only menu there is, so the current part of the
+   page is marked there too — in the accent, as the letter's index marks it. */
+.mobile-menu-nav a[aria-current] { color: var(--accent); }
 .mobile-actions { display: flex; gap: 12px; margin-top: 24px; }
 
 /* Buttons */
