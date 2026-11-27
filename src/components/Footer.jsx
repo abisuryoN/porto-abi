@@ -18,6 +18,7 @@ export default function Footer() {
         <div className="footer-panel reveal">
           <div className="footer-signoff">
             <h2>{footer.signOff}</h2>
+            <p className="footer-identity">{footer.identity}</p>
             <p className="footer-message">{footer.message}</p>
             <SocialLinks items={footer.socials} className="footer-social" />
           </div>

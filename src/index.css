@@ -94,40 +94,20 @@ img { display: block; max-width: 100%; }
   transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* The name in a red pill. Folded, the name slides away and the portrait takes
-   its place, so the pill closes into a disc. */
-.navbar-wordmark {
+/* The portrait alone, as the way home. With the name gone the bar reads
+   quieter, and the fold has only the links left to close away. */
+.navbar-avatar-link {
   display: inline-flex; align-items: center; flex: none;
-  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 700; font-size: var(--step-small);
-  text-decoration: none; white-space: nowrap;
-  padding: calc(8px - 5px * var(--nav-shrink)) calc(20px - 17px * var(--nav-shrink));
-  margin-right: calc(12px * (1 - var(--nav-shrink)));
-  border-radius: calc(4px + 995px * var(--nav-shrink));
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
-  transition: background 0.2s, border-color 0.2s,
-              padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-              margin 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-              border-radius 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 50%;
+  transition: box-shadow 0.2s ease;
 }
-.navbar-wordmark:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.navbar-avatar-link:hover { box-shadow: 0 0 0 2px var(--accent); }
 
 .navbar-avatar {
-  display: block; flex: none; min-width: 0;
-  width: calc(36px * var(--nav-shrink)); height: 36px;
+  display: block; flex: none;
+  width: 34px; height: 34px;
   border-radius: 50%; object-fit: cover;
-  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.navbar-wordmark-text {
-  /* min-width: 0 or the text's own min-content width keeps the fold from
-     closing the box. The name is gone before the box has clipped it: a word
-     seen cut in half mid-fold reads as a broken bar, not a closing one. */
-  display: block; min-width: 0; overflow: hidden; white-space: nowrap;
-  max-width: calc(var(--nav-text-w, 12rem) * (1 - var(--nav-shrink)));
-  opacity: calc(1 - var(--nav-shrink));
-  transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* Links and actions fold away as one box: the bar keeps a single moving edge
@@ -182,8 +162,10 @@ img { display: block; max-width: 100%; }
 }
 .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
 
-/* Mobile toggle */
-.mobile-menu-toggle { display: none; }
+/* Mobile toggle. Scoped to .navbar so it beats .btn's own display rule — the
+   generic button class comes later in the sheet and would otherwise show the
+   menu pill on desktop, next to the links it duplicates. */
+.navbar .mobile-menu-toggle { display: none; }
 
 @media (max-width: 860px) {
   .navbar { top: 8px; max-width: calc(100vw - 16px); }
@@ -193,9 +175,8 @@ img { display: block; max-width: 100%; }
   .navbar-links { display: none; }
   .navbar-cv { display: none; }
   .navbar-inner { gap: 12px; height: 52px; }
-  .navbar-wordmark { padding: 6px 12px; font-size: var(--step-tiny); }
   .lang-btn { padding: 6px 10px; font-size: var(--step-tiny); }
-  .mobile-menu-toggle { display: inline-flex; padding: 8px 14px; font-size: var(--step-tiny); }
+  .navbar .mobile-menu-toggle { display: inline-flex; padding: 8px 14px; font-size: var(--step-tiny); }
   .hero { padding-top: 80px; }
 }
 
@@ -348,30 +329,88 @@ img { display: block; max-width: 100%; }
   .hero-note { grid-template-columns: 5rem minmax(0, 1fr); gap: 10px; }
 }
 
-/* ======== ABOUT: the letter sheet ======== */
+/* ======== ABOUT: the letter, set as an open book ======== */
 .letter-section {
   padding: clamp(64px, 8vw, 128px) 0; position: relative;
 }
+/* The sheet is only the paper; the two pages and the fold inside it do the work.
+   The hard offset underneath is the rest of the block, so the spread sits on the
+   dark ground with some thickness instead of floating as a flat card. */
 .letter-sheet {
   position: relative; background: var(--paper); color: var(--paper-ink);
-  padding: clamp(32px, 4vw, 64px) clamp(24px, 4.2vw, 72px); width: 100%; margin: 0;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
-  column-gap: clamp(32px, 5vw, 88px); row-gap: clamp(20px, 2.6vw, 32px);
-  align-items: start;
+  width: 100%; margin: 0;
+  box-shadow:
+    10px 10px 0 -2px #d9d5cc,
+    0 44px 70px -46px rgba(0, 0, 0, 0.8);
 }
-.letter-sheet h2 {
-  grid-column: 1; grid-row: 1; margin: 0;
+/* The gutter, built the same way as the one in the teaching book, so the two
+   spreads on the page read as the same object. It runs the full height of the
+   sheet: the title and the dateline sit either side of it. */
+.letter-sheet::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+  width: clamp(70px, 12%, 180px);
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(26, 24, 21, 0), rgba(26, 24, 21, 0.10) 40%,
+    rgba(26, 24, 21, 0.19) 50%, rgba(26, 24, 21, 0.10) 60%,
+    rgba(26, 24, 21, 0)
+  );
+  pointer-events: none;
+}
+
+/* One line across the top of the spread, so both pages start on the same
+   baseline instead of the right page beginning level with the title. */
+.letter-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 6px 20px; flex-wrap: wrap;
+  padding: clamp(32px, 3.8vw, 60px) clamp(26px, 4.2vw, 72px) 0;
+}
+.letter-head h2 {
+  margin: 0;
   font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
   font-size: var(--step-sub); line-height: 1.05; letter-spacing: -0.03em;
 }
-/* A dateline in the far corner, the way a letter is dated. */
+/* A dateline in the corner of the first page, the way a letter is dated. */
 .letter-date {
-  grid-column: 2; grid-row: 1; margin: 0; align-self: end; text-align: right;
+  margin: 0; text-align: right;
   font-family: 'Source Serif 4', Georgia, serif; font-style: italic;
   font-size: var(--step-tiny); color: #6b655a;
 }
 
-.letter-body { grid-column: 1; grid-row: 2; max-width: 62ch; }
+.letter-spread {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'left right'
+    'sign right';
+  align-items: stretch;
+}
+
+.letter-page {
+  position: relative; min-width: 0;
+  display: flex; flex-direction: column; gap: clamp(22px, 2.6vw, 32px);
+  padding: clamp(26px, 2.8vw, 38px) clamp(30px, 3.2vw, 52px) 0;
+}
+.letter-page-left {
+  grid-area: left;
+  padding-left: clamp(26px, 4.2vw, 72px);
+}
+.letter-page-right {
+  grid-area: right;
+  padding-right: clamp(26px, 4.2vw, 72px);
+  padding-bottom: clamp(32px, 3.8vw, 60px);
+}
+
+/* The signature sits at the foot of the first page, where a letter is closed. */
+.letter-sign-block {
+  grid-area: sign; align-self: end;
+  display: flex; align-items: center; gap: 14px;
+  padding: clamp(18px, 2.2vw, 28px) clamp(30px, 3.2vw, 52px) clamp(32px, 3.8vw, 60px)
+    clamp(26px, 4.2vw, 72px);
+}
+
+.letter-body { max-width: 62ch; }
 .letter-body p {
   margin: 0 0 18px; font-size: var(--step-body); line-height: 1.62;
   /* The rule sits in the margin, so switching a paragraph on never shifts text. */
@@ -379,16 +418,16 @@ img { display: block; max-width: 100%; }
   transition: opacity 0.28s ease, border-color 0.28s ease;
 }
 .letter-body p:last-child { margin-bottom: 0; }
-.letter-body[data-focus='true'] .letter-para:not(.is-on) { opacity: 0.34; }
+/* Focus is set on the spread, not on one body: the paragraph an index entry
+   names may be on either page. */
+.letter-spread[data-focus='true'] .letter-para:not(.is-on) { opacity: 0.34; }
 .letter-body .letter-para.is-on { border-left-color: var(--accent); }
-.mark { font-weight: 600; font-style: italic; color: var(--accent); }
 
-/* The margin: who wrote it, the index of the letter, and the way out. */
+/* The foot of the right-hand page: the index, and the way out. */
 .letter-aside {
-  grid-column: 2; grid-row: 2;
   display: flex; flex-direction: column; gap: clamp(24px, 2.8vw, 34px);
+  margin-top: auto;
 }
-.letter-id { display: flex; align-items: center; gap: 14px; }
 .letter-portrait {
   width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex: none;
 }
@@ -431,17 +470,34 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 860px) {
   .letter-section { padding: 56px 0; }
+  /* One page at a time: the spread stacks, the fold goes, and the signature
+     closes the column the way it closes the letter. */
   .letter-sheet {
+    box-shadow:
+      6px 6px 0 -1px #d9d5cc,
+      0 30px 50px -40px rgba(0, 0, 0, 0.8);
+  }
+  .letter-sheet::after { display: none; }
+  .letter-head {
+    flex-direction: column; align-items: flex-start; gap: 6px;
+    padding: 30px var(--gutter) 0;
+  }
+  .letter-spread {
     grid-template-columns: minmax(0, 1fr);
-    padding: 32px var(--gutter) 36px;
+    grid-template-areas:
+      'left'
+      'right'
+      'sign';
   }
-  .letter-sheet h2 { grid-column: 1; grid-row: 1; }
-  .letter-date { grid-column: 1; grid-row: 2; text-align: left; }
-  .letter-body { grid-column: 1; grid-row: 3; max-width: none; }
-  .letter-aside {
-    grid-column: 1; grid-row: 4;
-    padding-top: 8px;
+  .letter-page { padding: 22px var(--gutter) 0; gap: 20px; }
+  .letter-page-right { padding-bottom: 30px; }
+  .letter-sign-block {
+    padding: 20px var(--gutter) 34px;
+    border-top: 1px solid rgba(26, 24, 21, 0.14);
   }
+  .letter-date { text-align: left; }
+  .letter-body { max-width: none; }
+  .letter-aside { margin-top: 4px; }
   .letter-portrait { width: 56px; height: 56px; }
   .letter-index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 }
@@ -929,36 +985,55 @@ img { display: block; max-width: 100%; }
   padding: clamp(48px, 6vw, 80px) 0 calc(clamp(48px, 6vw, 72px) + var(--wave-h));
 }
 .cta-layout {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 40px); width: 100%;
+}
+.cta-intro { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cta-title {
+  margin: 0; color: var(--field-ink);
+  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700; font-size: var(--step-head); line-height: 0.98;
+  letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance;
 }
 .cta-side {
-  margin: 0; color: var(--field-ink);
+  margin: 0; color: #c6c6c6;
   font-family: 'Source Serif 4', Georgia, serif;
-  font-size: var(--step-lead); line-height: 1.42; max-width: 50ch;
+  font-size: var(--step-lead); line-height: 1.5; max-width: 46ch;
 }
 .cta-card {
   background: var(--paper); color: var(--paper-ink);
-  padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; gap: 16px;
+  padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px;
 }
-.cta-card h2 {
-  margin: 0; font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-size: var(--step-sub); line-height: 1.05; letter-spacing: -0.03em;
+.cta-ask { margin: 0; font-size: var(--step-body); line-height: 1.6; color: #33302a; }
+
+/* Two actions, side by side while the card is wide enough to hold them; below
+   that they stack instead of squeezing the labels onto two lines. */
+.cta-actions {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(9.75rem, 1fr)); gap: 10px;
 }
-.cta-card-lines { display: flex; flex-direction: column; gap: 10px; }
-.cta-card-lines p { margin: 0; font-size: var(--step-small); line-height: 1.6; color: #33302a; }
-.cta-card-btn {
-  display: block; text-align: center; font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 700; font-size: var(--step-small); padding: 15px 20px;
-  background: var(--accent); color: var(--accent-ink);
-  text-decoration: none; border: none; margin-top: 6px; cursor: pointer;
-  transition: background 0.2s;
+.cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 14px 18px; border-radius: var(--radius);
+  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700; font-size: var(--step-small); text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.cta-card-btn:hover { background: var(--accent-hover); }
+.cta-btn-email {
+  background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+}
+.cta-btn-email:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.cta-btn-wa {
+  background: transparent; color: var(--paper-ink);
+  border: 1px solid rgba(26, 24, 21, 0.32);
+}
+/* The WhatsApp mark, darkened a step from the brand green so it still reads on
+   the warm paper instead of dissolving into it. */
+.cta-btn-wa svg { color: #1da851; font-size: 1.0625rem; }
+.cta-btn-wa:hover { border-color: var(--paper-ink); background: rgba(26, 24, 21, 0.05); }
 
 @media (min-width: 900px) {
   .cta-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-    /* The note is short and the card is tall: centred, it reads as a margin on
+    /* The intro is short and the card is tall: centred, it reads as a margin on
        both sides instead of a hole under it. */
     gap: clamp(32px, 4vw, 64px); align-items: center;
   }
@@ -994,6 +1069,13 @@ img { display: block; max-width: 100%; }
 }
 .footer-message {
   margin: 0; color: var(--muted); font-size: var(--step-body); line-height: 1.62; max-width: 46ch;
+}
+/* The name plate: who is speaking, before the closing line is read. */
+.footer-identity {
+  margin: 0 0 16px; color: var(--field-ink);
+  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--step-small); font-weight: 600; line-height: 1.4;
+  letter-spacing: 0.01em;
 }
 .footer-social { margin-top: 26px; }
 .footer-section .social-link {
@@ -1040,8 +1122,7 @@ img { display: block; max-width: 100%; }
   .proj-track { transition: none; }
   .letter-body p, .edu-dot, .book-btn, .cover-open { transition: none; }
   /* The bar still folds, it just does not travel to get there. */
-  .navbar, .navbar-inner, .navbar-wordmark, .navbar-wordmark-text,
-  .navbar-avatar, .navbar-reveal { transition: none; }
+  .navbar, .navbar-inner, .navbar-reveal { transition: none; }
 }
 
 /* ======== WAVES between sections ======== */

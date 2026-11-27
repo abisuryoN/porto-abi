@@ -13,7 +13,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const headerRef = useRef(null);
-  const textRef = useRef(null);
   const revealRef = useRef(null);
 
   useEffect(() => {
@@ -33,24 +32,22 @@ export default function Navbar() {
     };
   }, []);
 
-  // The fold shrinks two boxes to nothing. Their widths are measured instead of
-  // guessed: a guessed cap leaves the first part of the fold with nothing moving,
-  // and clips the labels if a font or a language turns out wider than expected.
+  // The fold closes the links and the actions to nothing, leaving the portrait
+  // alone on the bar. Their width is measured instead of guessed: a guessed cap
+  // leaves the first part of the fold with nothing moving, and clips the labels
+  // if a font or a language turns out wider than expected.
   useEffect(() => {
     const header = headerRef.current;
-    const text = textRef.current;
     const reveal = revealRef.current;
-    if (!header || !text || !reveal) return undefined;
+    if (!header || !reveal) return undefined;
 
     const measure = () => {
       // +1px: scrollWidth rounds, and a rounded-down cap clips the last glyph.
-      header.style.setProperty('--nav-text-w', text.scrollWidth + 1 + 'px');
       header.style.setProperty('--nav-reveal-w', reveal.scrollWidth + 1 + 'px');
     };
 
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(text);
     observer.observe(reveal);
     return () => observer.disconnect();
   }, []);
@@ -80,16 +77,15 @@ export default function Navbar() {
       >
         <div className="shell navbar-inner">
           <div className="navbar-wrap">
-            <a href="#home" className="navbar-wordmark">
+            <a href="#home" className="navbar-avatar-link" aria-label={t.nav.avatarLabel}>
               <img
                 className="navbar-avatar"
                 src={avatar}
                 alt=""
                 aria-hidden="true"
-                width="32"
-                height="32"
+                width="34"
+                height="34"
               />
-              <span className="navbar-wordmark-text" ref={textRef}>{t.nav.wordmark}</span>
             </a>
             <div className="navbar-reveal" ref={revealRef}>
               <nav className="navbar-links" aria-label="Main">

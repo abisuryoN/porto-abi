@@ -10,7 +10,7 @@ const translations = {
       teaching: 'Mengajar',
       projects: 'Proyek',
       cv: 'CV',
-      wordmark: 'Abi Suryo Negoro.',
+      avatarLabel: 'Abi Suryo Negoro — Beranda',
       links: [
         { label: 'Beranda', href: '#home' },
         { label: 'Tentang', href: '#about' },
@@ -23,14 +23,14 @@ const translations = {
       closeLabel: 'Tutup',
     },
     hero: {
-      title: 'Abi Suryo Negoro.',
-      alt: 'Foto Abi Suryo Negoro mengajar di laboratorium komputer',
-      caption: 'Mengajar Teknologi Informatika · SMAN 1 Tajurhalang',
+      title: 'Abi Suryo Negoro',
+      alt: 'Foto Abi Suryo Negoro',
+      caption: 'Bekerja di sisi server, merakit antarmuka di sisi klien.',
       place: 'Bogor, Indonesia',
-      role: 'Backend developer & guru TI di SMAN 1 Tajurhalang',
-      sentence: 'Saya membangun sistem web dengan PHP, Laravel, dan CodeIgniter 4, serta mengajar Teknologi Informatika di SMA.',
+      role: 'Backend Developer & Web Developer',
+      sentence: 'Berfokus pada pengembangan aplikasi web dan sistem backend menggunakan PHP, Laravel, dan CodeIgniter 4.',
       facts: [
-        { label: 'Sekarang', value: 'Mengajar Informatika, kelas XI & XII' },
+        { label: 'Sekarang', value: 'Membangun proyek web dan sistem backend' },
         { label: 'Kuliah', value: 'S1 Teknik Informatika, semester 7, IPK 3,32' }
       ],
       stack: ['PHP', 'Laravel', 'CodeIgniter 4', 'MySQL', 'React', 'JavaScript'],
@@ -47,31 +47,24 @@ const translations = {
       title: 'Halo, saya Abi.',
       dateLine: 'Bogor, November 2026',
       paragraphs: [
-        'Saya Abi Suryo Negoro, mahasiswa semester 7 Teknik Informatika di Universitas Indraprasta PGRI, Bogor.',
-        'Sebagian besar waktu saya dihabiskan untuk menulis kode di sisi server — PHP, Laravel, dan CodeIgniter 4 — dan merakit antarmuka dengan React serta JavaScript.',
-        'Selain mengembangkan sistem, saya juga mengajar Teknologi Informatika di kelas XI dan XII di SMAN 1 Tajurhalang: HTML, CSS, JavaScript, dan dasar pengembangan web.',
-        'Saya tertarik pada karir di pengembangan web dan pendidikan teknologi informatika.'
+        'Saya Abi Suryo Negoro, mahasiswa semester 7 Teknik Informatika di Universitas Indraprasta PGRI.',
+        'Saya memiliki ketertarikan pada pengembangan aplikasi web, khususnya backend development. Dalam proses pengembangan, saya banyak menggunakan PHP, Laravel, CodeIgniter 4, JavaScript, React.js, dan MySQL.',
+        'Saya juga memiliki pengalaman mengajar Teknologi Informatika di SMA Negeri 1 Tajurhalang. Pengalaman tersebut memberikan kesempatan bagi saya untuk berbagi pengetahuan, menyampaikan materi teknologi, serta membimbing siswa dalam mempelajari dasar pengembangan web.',
+        'Saat ini, saya terus mengembangkan kemampuan di bidang web development, membangun berbagai proyek, dan mempelajari teknologi baru untuk menghasilkan solusi digital yang bermanfaat.',
+        'Saya percaya bahwa proses belajar dan berkembang merupakan bagian penting dari perjalanan seorang developer.'
       ],
       indexLabel: 'Isi surat',
-      index: ['Siapa saya', 'Cara saya bekerja', 'Mengajar', 'Arah karir', 'Yang saya nikmati'],
-      highlightedWord: 'mengajar',
-      signOffName: 'Abi Suryo Negoro',
-      signOffRole: 'Backend developer & guru TI',
-      tearOffLabel: 'Surat elektronik',
-      tearOffEmail: 'suryonegoro2006@gmail.com',
+      index: ['Siapa saya', 'Fokus & teknologi', 'Pengalaman mengajar', 'Yang sedang berjalan', 'Cara saya belajar'],
       portraitAlt: 'Foto profil Abi Suryo Negoro',
       signature: 'Abi Suryo Negoro',
-      signRole: 'Backend developer & guru TI',
+      signRole: 'Backend Developer & Web Developer',
       tearNote: 'Ingin membaca lebih lengkap?',
       downloadCvHref: '/images/cv/CV ABI SURYO NEGORO.pdf',
       downloadCvLabel: 'Unduh CV',
-      noteBefore: 'Yang paling saya nikmati:',
-      noteMark: 'mengajar',
-      noteAfter: 'ilmu yang sama ke generasi berikutnya.',
     },
     education: {
       title: 'Pendidikan',
-      note: 'Dua fase belajar yang membentuk cara saya membangun sistem dan mengajar: sekolah menengah untuk fondasi logika, perguruan tinggi untuk kedalaman rekayasa.',
+      note: 'Dua fase belajar yang membentuk cara saya membangun sistem: sekolah menengah untuk fondasi logika, perguruan tinggi untuk kedalaman rekayasa.',
       facts: [
         {
           big: '2020 – 2023',
@@ -111,17 +104,17 @@ const translations = {
     },
     teaching: {
       title: 'Dokumentasi Mengajar',
-      desc: 'Kelas XI dan XII, Teknologi Informatika, SMAN 1 Tajurhalang.',
-      coverKicker: 'Buku dokumentasi · SMAN 1 Tajurhalang',
+      desc: 'Pengalaman mengajar Teknologi Informatika, kelas XI dan XII, di SMAN 1 Tajurhalang.',
+      coverKicker: 'Buku dokumentasi · Pengalaman mengajar',
       coverTitle: 'Lihat dokumentasi mengajar',
-      coverSub: 'Catatan visual perjalanan belajar, berbagi, dan mengajar di SMA Negeri 1 Tajurhalang.',
+      coverSub: 'Catatan visual dari pengalaman mengajar, berbagi, dan belajar bersama siswa di SMA Negeri 1 Tajurhalang.',
       coverHint: 'Klik untuk membuka buku',
       coverRange: 'Agustus — November 2026',
       openLabel: 'Buka buku dokumentasi',
       prevLabel: 'Halaman sebelumnya',
       nextLabel: 'Halaman berikutnya',
       backTitle: 'Terima kasih.',
-      backNote: 'Empat catatan dari kelas XI dan XII, SMAN 1 Tajurhalang. Silakan balik lagi kapan saja.',
+      backNote: 'Empat catatan dari pengalaman mengajar di kelas XI dan XII, SMAN 1 Tajurhalang. Silakan balik lagi kapan saja.',
       tiles: [
         { 
           values: ['Kelas XII', 'HTML & CSS', '24 siswa', 'Praktikum'],
@@ -182,28 +175,29 @@ const translations = {
       ]
     },
     cta: {
-      title: 'Mari bekerja sama',
-      lines: [
-        'Tersedia untuk proyek web, sistem koperasi, dan konsultasi pengajaran informatika.',
-        'Kirim surat atau hubungi langsung.'
-      ],
-      button: 'Kirim email',
-      sideNote: 'Abi Suryo Negoro — backend developer dan guru TI di Bogor. Tersedia untuk proyek web dan konsultasi pengajaran.'
+      title: 'Mari Terhubung.',
+      intro: 'Saya Abi Suryo Negoro, Backend Developer yang tertarik pada pengembangan aplikasi web dan solusi digital. Terbuka untuk peluang kerja, kolaborasi proyek, dan diskusi seputar teknologi.',
+      ask: 'Punya ide atau ingin bekerja sama? Hubungi saya melalui email atau WhatsApp.',
+      email: 'Kirim Email',
+      emailHref: 'mailto:suryonegoro2006@gmail.com?subject=Kolaborasi%20dan%20Peluang%20Kerja',
+      whatsapp: 'WhatsApp',
+      whatsappHref: 'https://wa.me/6285719630624',
     },
     footer: {
       signOff: 'Terima kasih.',
+      identity: 'Abi Suryo Negoro — Backend Developer & Web Developer',
       message: 'Sudah sampai di sini — berarti Anda sudah membaca sepotong cerita saya. Kalau ada proyek atau pertanyaan, kirim surat saja.',
       address: [
         { label: 'suryonegoro2006@gmail.com', href: 'mailto:suryonegoro2006@gmail.com', icon: 'mail' },
         { label: '+62 857 1963 0624', href: 'tel:+6285719630624', icon: 'phone' },
-        { label: 'Bogor, Jawa Barat', href: 'https://maps.google.com/?q=SMAN+1+Tajurhalang,Bogor', icon: 'pin' }
+        { label: 'Bogor, Jawa Barat', href: 'https://maps.google.com/?q=Bogor,Jawa+Barat', icon: 'pin' }
       ],
       socials: [
         { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
         { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' }
       ],
       copyright: '© 2026 Abi Suryo Negoro. Hak cipta dilindungi.',
-      stampAlt: 'Stempel foto mengajar'
+      stampAlt: 'Foto dokumentasi kegiatan mengajar'
     },
     common: {
       chatWa: 'Chat di WhatsApp',
@@ -219,7 +213,7 @@ const translations = {
       teaching: 'Teaching',
       projects: 'Projects',
       cv: 'CV',
-      wordmark: 'Abi Suryo Negoro.',
+      avatarLabel: 'Abi Suryo Negoro — Home',
       links: [
         { label: 'Home', href: '#home' },
         { label: 'About', href: '#about' },
@@ -232,14 +226,14 @@ const translations = {
       closeLabel: 'Close',
     },
     hero: {
-      title: 'Abi Suryo Negoro.',
-      alt: 'Photo of Abi Suryo Negoro teaching in the computer lab',
-      caption: 'Teaching Informatics · SMAN 1 Tajurhalang',
+      title: 'Abi Suryo Negoro',
+      alt: 'Portrait of Abi Suryo Negoro',
+      caption: 'Working server-side, assembling the interface on the client.',
       place: 'Bogor, Indonesia',
-      role: 'Backend developer & IT educator at SMAN 1 Tajurhalang',
-      sentence: 'I build web systems with PHP, Laravel, and CodeIgniter 4, and teach Informatics at a senior high school.',
+      role: 'Backend Developer & Web Developer',
+      sentence: 'Focused on building web applications and backend systems with PHP, Laravel, and CodeIgniter 4.',
       facts: [
-        { label: 'Now', value: 'Teaching Informatics, grades XI & XII' },
+        { label: 'Now', value: 'Building web projects and backend systems' },
         { label: 'Study', value: 'BSc Informatics, semester 7, GPA 3.32' }
       ],
       stack: ['PHP', 'Laravel', 'CodeIgniter 4', 'MySQL', 'React', 'JavaScript'],
@@ -256,31 +250,24 @@ const translations = {
       title: 'Hello, I\'m Abi.',
       dateLine: 'Bogor, November 2026',
       paragraphs: [
-        'I am Abi Suryo Negoro, a 7th-semester Informatics Engineering student at Universitas Indraprasta PGRI, Bogor.',
-        'Most of my time goes into writing server-side code — PHP, Laravel, and CodeIgniter 4 — and crafting interfaces with React and JavaScript.',
-        'Besides building systems, I also teach Informatics to grades XI and XII at SMAN 1 Tajurhalang: HTML, CSS, JavaScript, and web development fundamentals.',
-        'I am pursuing a career in web development and IT education.'
+        'I am Abi Suryo Negoro, a 7th-semester Informatics Engineering student at Universitas Indraprasta PGRI.',
+        'I am drawn to web application development, especially backend development. In practice that means PHP, Laravel, CodeIgniter 4, JavaScript, React.js, and MySQL.',
+        'I also have experience teaching Informatics Technology at SMA Negeri 1 Tajurhalang. That gave me the chance to share what I know, explain technology to a class, and guide students through the basics of web development.',
+        'Right now I keep developing my web development skills, building projects, and learning new technologies to produce digital solutions that are actually useful.',
+        'I believe learning and improving are an essential part of the journey of a developer.'
       ],
       indexLabel: 'In this letter',
-      index: ['Who I am', 'How I work', 'Teaching', 'Where I am heading', 'What I enjoy most'],
-      highlightedWord: 'teaching',
-      signOffName: 'Abi Suryo Negoro',
-      signOffRole: 'Backend developer & IT teacher',
-      tearOffLabel: 'Email',
-      tearOffEmail: 'suryonegoro2006@gmail.com',
+      index: ['Who I am', 'Focus & tools', 'Teaching experience', 'What I am building', 'How I learn'],
       portraitAlt: 'Profile photo of Abi Suryo Negoro',
       signature: 'Abi Suryo Negoro',
-      signRole: 'Backend developer & IT teacher',
+      signRole: 'Backend Developer & Web Developer',
       tearNote: 'Want the long version?',
       downloadCvHref: '/images/cv/CV ABI SURYO NEGORO.pdf',
       downloadCvLabel: 'Download CV',
-      noteBefore: 'What I enjoy most:',
-      noteMark: 'teaching',
-      noteAfter: 'the same craft to the next generation.',
     },
     education: {
       title: 'Education',
-      note: 'Two learning phases that shaped how I build systems and teach: high school for logical foundations, university for engineering depth.',
+      note: 'Two learning phases that shaped how I build systems: high school for logical foundations, university for engineering depth.',
       facts: [
         {
           big: '2020 – 2023',
@@ -320,17 +307,17 @@ const translations = {
     },
     teaching: {
       title: 'Teaching Documentation',
-      desc: 'Grades XI & XII, Informatics, SMAN 1 Tajurhalang.',
-      coverKicker: 'Documentation book · SMAN 1 Tajurhalang',
+      desc: 'Teaching experience: Informatics Technology, grades XI & XII, SMAN 1 Tajurhalang.',
+      coverKicker: 'Documentation book · Teaching experience',
       coverTitle: 'See the teaching documentation',
-      coverSub: 'A visual record of learning, sharing, and teaching at SMA Negeri 1 Tajurhalang.',
+      coverSub: 'A visual record of teaching, sharing, and learning with students at SMA Negeri 1 Tajurhalang.',
       coverHint: 'Click to open the book',
       coverRange: 'August — November 2026',
       openLabel: 'Open the documentation book',
       prevLabel: 'Previous page',
       nextLabel: 'Next page',
       backTitle: 'Thank you.',
-      backNote: 'Four notes from grades XI and XII at SMAN 1 Tajurhalang. Come back and turn through them any time.',
+      backNote: 'Four notes from teaching grades XI and XII at SMAN 1 Tajurhalang. Come back and turn through them any time.',
       tiles: [
         {
           values: ['Grade XII', 'HTML & CSS', '24 students', 'Lab'],
@@ -391,28 +378,29 @@ const translations = {
       ]
     },
     cta: {
-      title: 'Let\'s work together',
-      lines: [
-        'Available for web projects, cooperative systems, and IT teaching consulting.',
-        'Send a note or get in touch directly.'
-      ],
-      button: 'Send email',
-      sideNote: 'Abi Suryo Negoro — backend developer and IT teacher in Bogor. Available for web projects and teaching consulting.'
+      title: 'Let\'s connect.',
+      intro: 'I am Abi Suryo Negoro, a Backend Developer interested in web applications and digital solutions. Open to job opportunities, project collaborations, and conversations about technology.',
+      ask: 'Have an idea, or want to work together? Reach me by email or WhatsApp.',
+      email: 'Send Email',
+      emailHref: 'mailto:suryonegoro2006@gmail.com?subject=Kolaborasi%20dan%20Peluang%20Kerja',
+      whatsapp: 'WhatsApp',
+      whatsappHref: 'https://wa.me/6285719630624',
     },
     footer: {
       signOff: 'Thank you.',
+      identity: 'Abi Suryo Negoro — Backend Developer & Web Developer',
       message: 'You made it this far — meaning you\'ve read a slice of my story. If there\'s a project or question, just send a note.',
       address: [
         { label: 'suryonegoro2006@gmail.com', href: 'mailto:suryonegoro2006@gmail.com', icon: 'mail' },
         { label: '+62 857 1963 0624', href: 'tel:+6285719630624', icon: 'phone' },
-        { label: 'Bogor, West Java', href: 'https://maps.google.com/?q=SMAN+1+Tajurhalang,Bogor', icon: 'pin' }
+        { label: 'Bogor, West Java', href: 'https://maps.google.com/?q=Bogor,Jawa+Barat', icon: 'pin' }
       ],
       socials: [
         { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
         { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' }
       ],
       copyright: '© 2026 Abi Suryo Negoro. All rights reserved.',
-      stampAlt: 'Teaching photo stamp'
+      stampAlt: 'Documentation photo from the teaching period'
     },
     common: {
       chatWa: 'Chat on WhatsApp',
@@ -430,6 +418,9 @@ export const LanguageProvider = ({ children }) => {
 
   useEffect(() => {
     localStorage.setItem('portfolio_lang', lang);
+    // The document is served in Indonesian; the toggle has to say so, or a screen
+    // reader keeps pronouncing English copy with an Indonesian voice.
+    document.documentElement.lang = lang;
   }, [lang]);
 
   const t = translations[lang];
