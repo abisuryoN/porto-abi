@@ -7,30 +7,8 @@ import PhotoLightbox from './PhotoLightbox';
 // Kept in one place: the CSS transition, the input lock and the close timing all
 // have to agree, otherwise a second click lands mid-flip and the leaves desync.
 const FLIP_MS = 820;
-const SINGLE_PAGE_QUERY = '(max-width: 640px)';
 
 const pad = (value) => String(value).padStart(2, '0');
-
-/**
- * Below 640px two pages side by side leave the photographs too small to read, so
- * the book switches to one page at a time. The leaf model is derived from the
- * same page list either way.
- */
-function useSinglePage() {
-  const [single, setSingle] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(SINGLE_PAGE_QUERY).matches,
-  );
-
-  useEffect(() => {
-    const query = window.matchMedia(SINGLE_PAGE_QUERY);
-    const onChange = () => setSingle(query.matches);
-
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-
-  return single;
-}
 
 /**
  * One photograph, and nothing else: the album has no captions and no folio, so the
@@ -104,18 +82,19 @@ function BackPage({ teaching, open }) {
 
 /**
  * The teaching photographs bound as a book: a cover that swings open on the
- * spine, two pages per spread, and a last flip that shuts the book again instead
- * of leaving a blank page behind.
+ * spine, two pages per spread on every screen — a phone opens it the same way a
+ * desk does, so the first thing a reader sees is the left and right page
+ * together, not one page at a time — and a last flip that shuts the book again
+ * instead of leaving a blank page behind.
  */
 export default function TeachingBook() {
   const { t } = useLanguage();
   const { teaching } = t;
-  const single = useSinglePage();
 
   const sectionRef = useRef(null);
   const lockRef = useRef(false);
   const touchRef = useRef({ x: 0, swiped: false });
-  const [page, setPage] = useState({ single, spread: 0 });
+  const [spread, setSpread] = useState(0);
   const [closing, setClosing] = useState(null);
   const [inView, setInView] = useState(false);
   const [lightbox, setLightbox] = useState(null);
@@ -135,23 +114,19 @@ export default function TeachingBook() {
     return [{ kind: 'cover' }, ...photos, { kind: 'back' }];
   }, [teaching.photoAlt]);
 
-  const leaves = useMemo(() => {
-    if (single) return pages.map((page) => ({ front: page, back: null }));
-
-    return Array.from({ length: Math.ceil(pages.length / 2) }, (_, index) => ({
-      front: pages[index * 2],
-      back: pages[index * 2 + 1] || null,
-    }));
-  }, [pages, single]);
+  const leaves = useMemo(
+    () =>
+      Array.from({ length: Math.ceil(pages.length / 2) }, (_, index) => ({
+        front: pages[index * 2],
+        back: pages[index * 2 + 1] || null,
+      })),
+    [pages],
+  );
 
   // The last rest position that still shows a photograph. One step past it the
   // book closes rather than turning to an empty page.
   const photoCount = pages.length - 2;
-  const lastSpread = single ? photoCount : Math.ceil(photoCount / 2);
-  // The spread is stored together with the layout it belongs to, so switching
-  // between two pages and one page falls back to the closed cover without an
-  // effect that would cascade a second render.
-  const spread = page.single === single ? page.spread : 0;
+  const lastSpread = Math.ceil(photoCount / 2);
   const open = spread > 0;
   // While the book is shutting, the leaves still in the air belong to the spread it
   // shut from, not to the cover they are falling towards: the photographs are
@@ -168,40 +143,38 @@ export default function TeachingBook() {
 
       lockRef.current = true;
       setClosing(from);
-      setPage({ single, spread: 0 });
+      setSpread(0);
 
       window.setTimeout(() => {
         setClosing(null);
         lockRef.current = false;
       }, FLIP_MS + 160);
     },
-    [single],
+    [],
   );
 
   const step = useCallback(
     (direction) => {
       if (lockRef.current) return;
 
-      const from = page.single === single ? page.spread : 0;
-
       // Past the last photograph the book shuts instead of turning to a blank page.
-      if (direction > 0 && from === lastSpread) {
-        shut(from);
+      if (direction > 0 && spread === lastSpread) {
+        shut(spread);
         return;
       }
 
       lockRef.current = true;
 
-      let to = from;
-      if (direction > 0) to = Math.min(from + 1, lastSpread);
-      else if (from > 0) to = from - 1;
+      let to = spread;
+      if (direction > 0) to = Math.min(spread + 1, lastSpread);
+      else if (spread > 0) to = spread - 1;
 
-      setPage({ single, spread: to });
+      setSpread(to);
       window.setTimeout(() => {
         lockRef.current = false;
       }, FLIP_MS + 60);
     },
-    [lastSpread, page, shut, single],
+    [lastSpread, shut, spread],
   );
 
   useEffect(() => {
@@ -340,19 +313,21 @@ export default function TeachingBook() {
           <p className="book-desc">{teaching.desc}</p>
         </div>
 
-        <div className="book-wrap reveal" data-open={open} data-single={single}>
+        <div className="book-wrap reveal" data-open={open}>
           <div
             className="book-viewport"
             onPointerMove={open ? trackPhoto : undefined}
             onPointerLeave={open ? () => setOverPhoto(false) : undefined}
+            /* On the viewport, not on the book: the turn zones sit over the
+               pages as siblings, so a touch that lands on one never reaches the
+               book at all and a swipe would do nothing. */
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
           >
             <div
               className="book"
               data-open={open}
-              data-single={single}
               data-closing={closing !== null}
-              onTouchStart={onTouchStart}
-              onTouchEnd={onTouchEnd}
             >
               <span className="book-stack" aria-hidden="true" />
 

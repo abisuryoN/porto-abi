@@ -49,7 +49,9 @@ html { scroll-behavior: smooth; color-scheme: dark; }
 section[id], footer[id] { scroll-margin-top: 96px; }
 
 @media (max-width: 860px) {
-  section[id], footer[id] { scroll-margin-top: 80px; }
+  /* The bar is at the foot of the screen now, so a jump only needs to clear the
+     top edge of the viewport. */
+  section[id], footer[id] { scroll-margin-top: 16px; }
 }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
@@ -167,22 +169,14 @@ img { display: block; max-width: 100%; }
 }
 .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
 
-/* Mobile toggle. Scoped to .navbar so it beats .btn's own display rule — the
-   generic button class comes later in the sheet and would otherwise show the
-   menu pill on desktop, next to the links it duplicates. */
-.navbar .mobile-menu-toggle { display: none; }
+/* The phone bar. Hidden above 860px: the pill at the top is the bar there, and
+   it is the bar the desktop has always had. */
+.dock { display: none; }
 
 @media (max-width: 860px) {
-  .navbar { top: 8px; max-width: calc(100vw - 16px); }
-  /* On a phone the bar is already down to its essentials and the menu button has
-     to stay reachable, so nothing folds there. */
-  .navbar[data-folded='true'] { --nav-shrink: 0; }
-  .navbar-links { display: none; }
-  .navbar-cv { display: none; }
-  .navbar-inner { gap: 12px; height: 52px; }
-  .lang-btn { padding: 6px 10px; font-size: var(--step-tiny); }
-  .navbar .mobile-menu-toggle { display: inline-flex; padding: 8px 14px; font-size: var(--step-tiny); }
-  .hero { padding-top: 80px; }
+  /* The pill retires: everything it held now sits at the foot of the screen,
+     under a thumb, with a mark beside each name. */
+  .navbar { display: none; }
 }
 
 /* ======== HERO: paper sheet, portrait cut out beside it ======== */
@@ -198,6 +192,13 @@ img { display: block; max-width: 100%; }
   display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: 0; min-height: calc(100svh - 96px - var(--wave-h));
   position: relative;
+}
+
+@media (max-width: 860px) {
+  /* The bar is at the foot of the screen on a phone, so the sheet no longer has
+     to clear anything at the top and can start near the edge. Declared here, after
+     the rule above: a media query does not outrank the base rule it follows. */
+  .hero { padding-top: 28px; }
 }
 
 /* --- left: the sheet of paper --- */
@@ -473,38 +474,130 @@ img { display: block; max-width: 100%; }
 }
 .letter-tear a:hover { color: var(--accent); border-color: var(--accent); }
 
+/* ======== ABOUT ON A PHONE: the same open book, two pages at a time ======== */
+/* Stacked, the letter ran to three screens of scrolling. Here it is poured into
+   columns one page wide and the spread slides along them, so the section is one
+   fixed height — a book held in two hands, with the fold down the middle and the
+   index and signature where the desktop puts them, at the end of the letter. */
 @media (max-width: 860px) {
   .letter-section { padding: 56px 0; }
-  /* One page at a time: the spread stacks, the fold goes, and the signature
-     closes the column the way it closes the letter. */
-  .letter-sheet {
-    box-shadow:
-      6px 6px 0 -1px #d9d5cc,
-      0 30px 50px -40px rgba(0, 0, 0, 0.8);
+
+  .mb-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+  .mb-book {
+    position: relative; width: 100%;
+    padding: clamp(10px, 3vw, 16px);
+    background: var(--paper); color: var(--paper-ink);
+    box-shadow: 6px 6px 0 -1px #d9d5cc, 0 30px 50px -40px rgba(0, 0, 0, 0.8);
   }
-  .letter-sheet::after { display: none; }
-  .letter-head {
-    flex-direction: column; align-items: flex-start; gap: 6px;
-    padding: 30px var(--gutter) 0;
+
+  /* Two pages, and the fold where they meet. */
+  .mb-viewport {
+    position: relative; overflow: hidden;
+    height: clamp(330px, 54svh, 440px);
+    touch-action: pan-y;
   }
-  .letter-spread {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'left'
-      'right'
-      'sign';
+  .mb-spine {
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    width: clamp(22px, 7vw, 40px); transform: translateX(-50%);
+    background: linear-gradient(
+      to right,
+      rgba(26, 24, 21, 0), rgba(26, 24, 21, 0.09) 38%, rgba(26, 24, 21, 0.18) 50%,
+      rgba(26, 24, 21, 0.09) 62%, rgba(26, 24, 21, 0)
+    );
+    pointer-events: none;
   }
-  .letter-page { padding: 22px var(--gutter) 0; gap: 20px; }
-  .letter-page-right { padding-bottom: 30px; }
-  .letter-sign-block {
-    padding: 20px var(--gutter) 34px;
+
+  /* The text, broken into pages by the browser. The page width is measured in
+     JS; the fallback keeps two columns before the first measurement lands. */
+  .mb-flow {
+    height: 100%;
+    column-width: var(--mb-page, 150px);
+    column-gap: 0;
+    column-fill: auto;
+    will-change: transform;
+  }
+  /* The page's margin, drawn by each block: the columns sit flush, so the text
+     has to stop short of the fold on both sides. */
+  .mb-flow > * { padding-inline: 13px; }
+
+  .mb-head { margin: 0 0 10px; break-inside: avoid; }
+  .mb-head h2 {
+    margin: 0 0 4px;
+    font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.0625rem; line-height: 1.12; letter-spacing: -0.02em;
+  }
+  .mb-date {
+    margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic;
+    font-size: 0.75rem; color: #6b655a;
+  }
+  .mb-para {
+    margin: 0 0 9px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.8125rem; line-height: 1.56; color: #26241f;
+    orphans: 2; widows: 2;
+  }
+
+  .mb-aside { break-inside: avoid; margin-top: 4px; }
+  .mb-index-title {
+    margin: 0 0 5px;
+    font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.6875rem; font-weight: 700; color: #6b655a;
+  }
+  .mb-index { list-style: none; margin: 0 0 10px; padding: 0; }
+  .mb-index-item {
+    display: block; width: 100%; padding: 2px 0;
+    border: 0; background: none; cursor: pointer; text-align: left;
+    font-family: 'Source Serif 4', Georgia, serif; font-size: 0.75rem; line-height: 1.35;
+    color: var(--paper-ink);
+    transition: color 0.2s ease;
+  }
+  .mb-index-item:hover { color: var(--accent); }
+
+  .mb-tear { display: flex; flex-direction: column; gap: 5px; }
+  .mb-tear span { font-size: 0.75rem; color: #5c574d; }
+  .mb-tear a {
+    align-self: flex-start; padding-bottom: 2px;
+    font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem; font-weight: 600; color: var(--paper-ink);
+    text-decoration: none; border-bottom: 1px solid rgba(26, 24, 21, 0.35);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .mb-tear a:hover { color: var(--accent); border-color: var(--accent); }
+
+  .mb-sign {
+    display: flex; align-items: center; gap: 9px;
+    margin-top: 12px; padding-top: 10px;
     border-top: 1px solid rgba(26, 24, 21, 0.14);
+    break-inside: avoid;
   }
-  .letter-date { text-align: left; }
-  .letter-body { max-width: none; }
-  .letter-aside { margin-top: 4px; }
-  .letter-portrait { width: 56px; height: 56px; }
-  .letter-index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .mb-sign img {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none;
+  }
+  .mb-sign-name {
+    font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem; font-weight: 700; line-height: 1.2;
+  }
+  .mb-sign-role {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.6875rem; color: #5c574d; line-height: 1.3;
+  }
+}
+
+/* On a tablet the sheet is wide enough for a taller page, and a page that is not
+   three times as wide as it is tall stops reading like a book. */
+@media (min-width: 641px) and (max-width: 860px) {
+  .mb-viewport { height: clamp(420px, 60svh, 540px); }
+}
+
+/* A 320px screen leaves 108px of text per page: the margin gives way first, then
+   half a point of type, rather than the two-page spread. */
+@media (max-width: 360px) {
+  .mb-flow > * { padding-inline: 9px; }
+  .mb-para { font-size: 0.78125rem; line-height: 1.52; }
+  .mb-head h2 { font-size: 1rem; }
+  .mb-index-item { font-size: 0.71875rem; }
+  .mb-spine { width: 16px; }
 }
 
 /* ======== EDUCATION: two milestones on a flight path ======== */
@@ -687,10 +780,6 @@ img { display: block; max-width: 100%; }
   perspective-origin: 50% 42%;
   overflow: hidden;
 }
-.book-wrap[data-single='true'] .book-viewport {
-  width: min(100%, 400px, calc((100svh - 260px) * 0.95));
-  aspect-ratio: 1 / 1;
-}
 
 .book {
   position: relative; width: 100%; height: 100%;
@@ -701,7 +790,6 @@ img { display: block; max-width: 100%; }
   transition: transform 0.82s cubic-bezier(0.36, 0.06, 0.24, 1);
 }
 .book[data-open='true'] { transform: translateX(0); }
-.book[data-single='true'] { transform: none; }
 
 /* The block of paper behind the right-hand page: one flat tone, a few
    millimetres proud of the page, so the book has an edge without a gradient. */
@@ -711,7 +799,6 @@ img { display: block; max-width: 100%; }
   background: #dcd8cf;
   border-radius: 0 2px 2px 0;
 }
-.book[data-single='true'] .book-stack { left: 0; }
 
 .leaf {
   position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
@@ -733,7 +820,6 @@ img { display: block; max-width: 100%; }
 .book[data-closing='true'] .leaf {
   transition-delay: calc((var(--n) - 1 - var(--i)) * 45ms);
 }
-.book[data-single='true'] .leaf { left: 0; width: 100%; }
 
 .leaf-face {
   position: absolute; inset: 0;
@@ -794,13 +880,6 @@ img { display: block; max-width: 100%; }
   font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
   font-size: var(--step-tiny); letter-spacing: 0.1em; color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 900px) {
-  .book-viewport { width: min(100%, 720px); }
-}
-@media (max-width: 640px) {
-  .book-head { flex-direction: column; align-items: flex-start; }
 }
 
 /* ======== PHOTO VIEWER: one photograph, held up to the light ======== */
@@ -962,6 +1041,51 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.03em;
 }
 .bk-back-note { font-size: var(--step-small); color: #4a453c; line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .book-viewport { width: min(100%, 720px); }
+}
+/* A phone still opens on two pages, but each half is only ~180px wide: the book
+   takes a taller shape so the photographs keep some size, and the cover — which
+   is a single page — is set in the smaller type its half-width can hold. */
+@media (max-width: 640px) {
+  .book-head { flex-direction: column; align-items: flex-start; }
+  .book-viewport { aspect-ratio: 4 / 3; }
+
+  .bk-page { padding: 8px; }
+  .bk-photo { padding: 7px; }
+
+  .cover-open { padding: 10px; }
+  .cover-open::before { width: 6px; }
+  .cover-frame { padding: 8px 7px 8px 11px; gap: 0; overflow: hidden; }
+  .cover-kicker { font-size: 0.5625rem; line-height: 1.25; }
+  .cover-title {
+    margin-top: 6px; max-width: none;
+    font-size: clamp(0.6875rem, 3.4vw, 0.9375rem); line-height: 1.06;
+    overflow-wrap: break-word;
+  }
+  .cover-rule { width: 22px; margin: 7px 0; }
+  /* The cover's standing sentence is the first thing to give way: it is the
+     longest block on the page and the one the section's own description already
+     says. Two lines keep the flavour; the foot keeps the date. */
+  .cover-sub {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    line-clamp: 2; overflow: hidden;
+    font-size: 0.625rem; line-height: 1.35; max-width: none;
+  }
+  .cover-foot { padding-top: 7px; gap: 2px 6px; }
+  .cover-hint, .cover-range { font-size: 0.5625rem; }
+
+  .bk-back { padding: 12px; }
+  .bk-back-title { font-size: 0.9375rem; }
+  .bk-back-note { font-size: 0.6875rem; line-height: 1.4; }
+}
+
+/* On the narrowest phones the cover is barely 120px wide: the sentence goes
+   altogether rather than being set two words to a line. */
+@media (max-width: 380px) {
+  .cover-sub { display: none; }
+}
 
 /* ======== PROJECTS: one system at a time, its real screen beside the note ======== */
 .projects-section {
@@ -1264,23 +1388,61 @@ img { display: block; max-width: 100%; }
   font-size: 2rem; font-weight: 700; color: var(--field-ink);
 }
 
-/* Mobile menu */
-.mobile-menu {
-  position: fixed; inset: 0; background: rgba(6,6,6,0.95); z-index: 200;
-  display: none; padding: 24px; overflow-y: auto;
+/* ======== PHONE DOCK: the bar at the foot of the screen ======== */
+/* The desktop bar floats at the top because a cursor can reach it there. A thumb
+   cannot, so under 860px the bar moves to the bottom edge, grows a mark above
+   every name, and keeps one chip lit for the part of the page being read. */
+@media (max-width: 860px) {
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 150;
+    display: flex; align-items: stretch; gap: 2px;
+    max-width: calc(100vw - 16px);
+    padding: 6px;
+    background: rgba(10, 10, 10, 0.86);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+    box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  /* A mark and a name, stacked: the icon is what the eye lands on, the word is
+     what confirms it. 11px is below the floor the rest of the sheet keeps for
+     reading text — a dock caption is a label on a control, and six of them have
+     to fit a 360px bar. */
+  .dock-item {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; padding: 7px 5px 6px;
+    border: 0; border-radius: 18px; background: transparent;
+    color: #8f8f8f; text-decoration: none; cursor: pointer;
+    font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.005em; line-height: 1;
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dock-item svg { width: 20px; height: 20px; flex: none; }
+  /* Lit in the accent, the way the desktop chip marks the current part. */
+  .dock-item[aria-current] { color: var(--ink); background: rgba(196, 30, 58, 0.18); }
+  .dock-item[aria-current] svg { color: var(--accent); }
+  .dock-item:active { background: rgba(255, 255, 255, 0.07); }
+  .dock-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .dock-lang { flex: 0 0 auto; min-width: 44px; }
+
+  /* Room at the foot of the page for the dock to sit over: without it the last
+     line of the footer ends up under the bar. */
+  .page { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
-.mobile-menu.is-open { display: block; }
-.mobile-menu-inner { max-width: 560px; margin: 0 auto; }
-.mobile-menu-nav { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
-.mobile-menu-nav a {
-  font-family: 'Libre Franklin'; font-size: var(--step-lead); color: var(--ink); text-decoration: none;
-  padding: 12px 0;
+
+@media (max-width: 380px) {
+  .dock-item { font-size: 0.625rem; padding: 7px 3px 6px; }
+  .dock-item svg { width: 18px; height: 18px; }
 }
-.mobile-menu-nav a:hover { color: var(--accent); }
-/* On a phone the overlay is the only menu there is, so the current part of the
-   page is marked there too — in the accent, as the letter's index marks it. */
-.mobile-menu-nav a[aria-current] { color: var(--accent); }
-.mobile-actions { display: flex; gap: 12px; margin-top: 24px; }
 
 /* Buttons */
 .btn {

@@ -16,11 +16,11 @@ const translations = {
         { label: 'Tentang', href: '#about' },
         { label: 'Proyek', href: '#projects' },
       ],
+      contact: 'Kontak',
       langButton: 'ID',
       cvHref: '/images/cv/CV ABI SURYO NEGORO.pdf',
       cvLabel: 'CV',
       menuLabel: 'Menu',
-      closeLabel: 'Tutup',
     },
     hero: {
       title: 'Abi Suryo Negoro',
@@ -61,6 +61,8 @@ const translations = {
       tearNote: 'Ingin membaca lebih lengkap?',
       downloadCvHref: '/images/cv/CV ABI SURYO NEGORO.pdf',
       downloadCvLabel: 'Unduh CV',
+      prevLabel: 'Halaman sebelumnya',
+      nextLabel: 'Halaman berikutnya',
     },
     education: {
       title: 'Pendidikan',
@@ -203,11 +205,11 @@ const translations = {
         { label: 'About', href: '#about' },
         { label: 'Projects', href: '#projects' },
       ],
+      contact: 'Contact',
       langButton: 'EN',
       cvHref: '/images/cv/CV ABI SURYO NEGORO.pdf',
       cvLabel: 'CV',
       menuLabel: 'Menu',
-      closeLabel: 'Close',
     },
     hero: {
       title: 'Abi Suryo Negoro',
@@ -248,6 +250,8 @@ const translations = {
       tearNote: 'Want the long version?',
       downloadCvHref: '/images/cv/CV ABI SURYO NEGORO.pdf',
       downloadCvLabel: 'Download CV',
+      prevLabel: 'Previous page',
+      nextLabel: 'Next page',
     },
     education: {
       title: 'Education',

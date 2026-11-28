@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { BookOpen, FolderGit2, Home, Languages, Mail, UserRound } from 'lucide-react';
 import avatar from '../assets/avatar.webp';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -7,21 +7,37 @@ import { useLanguage } from '../context/LanguageContext';
 // hover, or when anything inside it takes focus.
 const FOLD_AT = 48;
 
+/**
+ * The bar a phone gets instead of the pill at the top: every part of the page a
+ * reader would want, on one slab at the foot of the screen where a thumb can
+ * reach it, each with the mark that names it. The desktop pill keeps the three
+ * links it has always had — this list is only ever drawn under 860px, so the
+ * wider set (the book, the closing card) never crowds the top bar.
+ */
+const DOCK = [
+  { key: 'home', href: '#home', Icon: Home },
+  { key: 'about', href: '#about', Icon: UserRound },
+  { key: 'teaching', href: '#teaching', Icon: BookOpen },
+  { key: 'projects', href: '#projects', Icon: FolderGit2 },
+  { key: 'contact', href: '#cta', Icon: Mail },
+];
+
 export default function Navbar() {
   const { t, toggleLanguage } = useLanguage();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState(t.nav.links[0].href);
+  const [dockHref, setDockHref] = useState(DOCK[0].href);
 
   const headerRef = useRef(null);
   const revealRef = useRef(null);
 
-  // One read of the page per frame answers both questions the bar asks: has the
-  // page moved far enough to fold, and which link names the part being read.
-  // The reading line sits a third of the way down the viewport, so a section
-  // becomes current once its top has crossed it — the bar names the region
-  // under the eye, not the one still half above it. Sections with no link of
-  // their own (education, skills, teaching) leave the link before them lit.
+  // One read of the page per frame answers every question a bar asks: has the
+  // page moved far enough to fold, which link names the part being read, and
+  // which mark is lit at the foot of the screen. The reading line sits a third
+  // of the way down the viewport, so a section becomes current once its top has
+  // crossed it — the bar names the region under the eye, not the one still half
+  // above it. Sections with no item of their own (education, skills) leave the
+  // item before them lit.
   useEffect(() => {
     const links = t.nav.links;
     let frame = 0;
@@ -31,13 +47,15 @@ export default function Navbar() {
       setScrolled(window.scrollY > FOLD_AT);
 
       const line = window.scrollY + window.innerHeight * 0.32;
-      let current = links[0].href;
-      links.forEach(({ href }) => {
-        const section = document.querySelector(href);
-        if (!section) return;
-        if (section.getBoundingClientRect().top + window.scrollY <= line) current = href;
-      });
-      setActiveHref(current);
+      const nearest = (list) =>
+        list.reduce((current, { href }) => {
+          const section = document.querySelector(href);
+          if (!section) return current;
+          return section.getBoundingClientRect().top + window.scrollY <= line ? href : current;
+        }, list[0].href);
+
+      setActiveHref(nearest(links));
+      setDockHref(nearest(DOCK));
     };
 
     const onScroll = () => {
@@ -74,28 +92,13 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const onKey = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
-
-  const closeMenu = () => setMenuOpen(false);
-  const folded = scrolled && !menuOpen;
-
   return (
     <>
       <header
         ref={headerRef}
         className="navbar"
         role="banner"
-        data-folded={folded ? 'true' : 'false'}
+        data-folded={scrolled ? 'true' : 'false'}
       >
         <div className="shell navbar-inner">
           <div className="navbar-wrap">
@@ -132,54 +135,45 @@ export default function Navbar() {
                   {t.nav.langButton}
                 </button>
                 <a href={t.nav.cvHref} download className="navbar-cv">{t.nav.cvLabel}</a>
-                <button
-                  type="button"
-                  className="btn btn-accent mobile-menu-toggle"
-                  onClick={() => setMenuOpen(true)}
-                  aria-expanded={menuOpen}
-                  aria-controls="mobile-menu"
-                >
-                  <Menu size={18} strokeWidth={2.5} />
-                  <span>{t.nav.menuLabel}</span>
-                </button>
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      <div
-        id="mobile-menu"
-        className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t.nav.menuLabel}
-      >
-        <div className="mobile-menu-inner">
-          <button type="button" className="btn btn-accent" onClick={closeMenu}>
-            <X size={18} strokeWidth={2.5} />
-            <span>{t.nav.closeLabel}</span>
-          </button>
-          <nav className="mobile-menu-nav">
-            {t.nav.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                aria-current={activeHref === link.href ? 'location' : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <div className="mobile-actions">
-            <a href={t.nav.cvHref} download onClick={closeMenu}>{t.nav.cvLabel}</a>
-            <button type="button" className="lang-btn" onClick={toggleLanguage}>
-              {t.nav.langButton}
-            </button>
-          </div>
-        </div>
-      </div>
+      <nav className="dock" aria-label={t.nav.menuLabel}>
+        {DOCK.map((item) => {
+          // Destructured in the body, not the parameter list: the lint config
+          // only exempts uppercase *variables*, and a JSX-only component reads
+          // as unused to no-unused-vars.
+          const { key, href, Icon } = item;
+
+          return (
+            <a
+              key={href}
+              href={href}
+              className="dock-item"
+              aria-current={dockHref === href ? 'location' : undefined}
+            >
+              <Icon aria-hidden="true" />
+              <span>{t.nav[key]}</span>
+            </a>
+          );
+        })}
+
+        {/* The language switch rides in the same slab: with the top bar gone on a
+            phone there is nowhere else to put it, and it is a control a thumb
+            reaches for as often as a link. */}
+        <button
+          type="button"
+          className="dock-item dock-lang"
+          onClick={toggleLanguage}
+          aria-label="Switch language / Ganti bahasa"
+        >
+          <Languages aria-hidden="true" />
+          <span>{t.nav.langButton}</span>
+        </button>
+      </nav>
     </>
   );
 }

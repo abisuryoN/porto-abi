@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   SiCodeigniter,
   SiJavascript,
@@ -11,6 +13,12 @@ import {
 import cutout from '../assets/profile-cutout.png';
 import SocialLinks from './SocialLinks';
 import { useLanguage } from '../context/LanguageContext';
+
+gsap.registerPlugin(ScrollTrigger);
+// A phone's address bar slides away as the page scrolls; without this the
+// trigger would re-measure on every one of those steps and the parallax would
+// stutter each time the bar hides.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // The portrait turns with the cursor and springs back when the cursor leaves.
 // Yaw stays under 90deg so the flat cutout never turns edge-on and disappears;
@@ -35,6 +43,7 @@ export default function Hero() {
   const { t } = useLanguage();
   const hero = t.hero;
 
+  const heroRef = useRef(null);
   const stageRef = useRef(null);
   const tiltRef = useRef(null);
   const marksRef = useRef(null);
@@ -57,9 +66,11 @@ export default function Hero() {
         'rotateX(' + current.y.toFixed(3) + 'deg) rotateY(' + current.x.toFixed(3) + 'deg)';
 
       if (marksRef.current) {
-        marksRef.current.style.transform =
-          'translate3d(' + (-current.x * 1.5).toFixed(2) + 'px, ' +
-          (current.y * 1.2).toFixed(2) + 'px, 0)';
+        // Written as `translate`, not `transform`: the scroll parallax owns the
+        // transform of this layer, and the two properties add up instead of
+        // overwriting each other.
+        marksRef.current.style.translate =
+          (-current.x * 1.5).toFixed(2) + 'px ' + (current.y * 1.2).toFixed(2) + 'px';
       }
 
       const settled =
@@ -104,8 +115,39 @@ export default function Hero() {
     };
   }, []);
 
+  // Depth on the way out. The sheet, the portrait and the marks leave the screen
+  // at three different speeds, so scrolling the hero away reads as looking down
+  // into a room rather than sliding one flat picture up. Only transform is
+  // touched, and only while scrolling: at rest the hero is exactly the hero it
+  // was.
+  //
+  // Every layer travels *up*, never down. The caption sits 20px above the paper's
+  // bottom edge, and a downward drift would push it through that edge into view as
+  // the section leaves; upward, the paper behind it simply takes its place.
+  useEffect(() => {
+    const section = heroRef.current;
+    if (!section) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const mm = gsap.matchMedia();
+    const trigger = { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.45 };
+
+    const layers = ({ card, stage, marks }) => {
+      gsap.to('.hero-card', { y: card, ease: 'none', scrollTrigger: trigger });
+      gsap.to('.hero-stage', { y: stage, ease: 'none', scrollTrigger: trigger });
+      gsap.to('.hero-marks', { y: marks, ease: 'none', scrollTrigger: trigger });
+    };
+
+    // The nearer the layer, the faster it goes. A phone has less room to travel
+    // in, so the same depths are roughly halved.
+    mm.add('(min-width: 861px)', () => layers({ card: -70, stage: -30, marks: -10 }));
+    mm.add('(max-width: 860px)', () => layers({ card: -34, stage: -16, marks: -6 }));
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="home" className="hero" aria-label={hero.title}>
+    <section id="home" className="hero" aria-label={hero.title} ref={heroRef}>
       <div className="shell hero-split">
         <div className="hero-card">
           <div className="hero-copy">
