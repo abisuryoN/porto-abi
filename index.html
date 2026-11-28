@@ -2,32 +2,236 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abi Suryo Negoro — Backend Developer &amp; Web Developer</title>
+
+    <title>Abi Suryo Negoro | Backend Developer &amp; Web Developer</title>
     <meta
       name="description"
-      content="Portofolio Abi Suryo Negoro, backend developer dan web developer di Bogor. Membangun aplikasi web dan sistem backend dengan PHP, Laravel, dan CodeIgniter 4."
+      content="Website resmi Abi Suryo Negoro, Backend Developer &amp; Web Developer asal Bogor. Fokus PHP, Laravel, CodeIgniter 4, MySQL. Lihat portfolio dan proyeknya."
     />
     <meta name="author" content="Abi Suryo Negoro" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
     <meta name="theme-color" content="#060606" />
+    <meta name="application-name" content="Abi Suryo Negoro" />
+    <meta name="apple-mobile-web-app-title" content="Abi Suryo Negoro" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://www.abisuryo.web.id/" />
+
+    <!-- Icons and install metadata -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Abi Suryo Negoro" />
-    <meta property="og:title" content="Abi Suryo Negoro — Backend Developer &amp; Web Developer" />
+    <meta property="og:title" content="Abi Suryo Negoro | Backend Developer &amp; Web Developer" />
     <meta
       property="og:description"
-      content="Backend developer yang tertarik pada pengembangan aplikasi web dan solusi digital. Terbuka untuk peluang kerja dan kolaborasi proyek."
+      content="Website resmi Abi Suryo Negoro, Backend Developer &amp; Web Developer asal Bogor. Fokus PHP, Laravel, CodeIgniter 4, MySQL. Lihat portfolio dan proyeknya."
     />
+    <meta property="og:url" content="https://www.abisuryo.web.id/" />
     <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://www.abisuryo.web.id/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Abi Suryo Negoro — Backend Developer &amp; Web Developer"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abi Suryo Negoro | Backend Developer &amp; Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Website resmi Abi Suryo Negoro, Backend Developer &amp; Web Developer asal Bogor. Fokus PHP, Laravel, CodeIgniter 4, MySQL. Lihat portfolio dan proyeknya."
+    />
+    <meta name="twitter:image" content="https://www.abisuryo.web.id/images/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Abi Suryo Negoro — Backend Developer &amp; Web Developer"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
       rel="stylesheet"
     />
+    <!--
+      Structured data: one Person entity, the WebSite it belongs to, and the
+      ProfilePage that carries it. Every value below is taken from the content
+      already on the page - nothing is invented.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.abisuryo.web.id/#person",
+            "name": "Abi Suryo Negoro",
+            "alternateName": ["Abi Suryo", "Abi"],
+            "jobTitle": "Backend Developer & Web Developer",
+            "description": "Backend Developer dan Web Developer asal Bogor yang berfokus pada pengembangan aplikasi web dan sistem backend dengan PHP, Laravel, CodeIgniter 4, JavaScript, React.js, dan MySQL.",
+            "url": "https://www.abisuryo.web.id/",
+            "mainEntityOfPage": "https://www.abisuryo.web.id/",
+            "image": "https://www.abisuryo.web.id/images/profile.png",
+            "email": "mailto:suryonegoro2006@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kalisuren, Tajurhalang",
+              "addressRegion": "Jawa Barat",
+              "addressCountry": "ID"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universitas Indraprasta PGRI",
+              "alternateName": "Unindra",
+              "url": "https://unindra.ac.id/"
+            },
+            "knowsAbout": [
+              "Backend Development",
+              "Web Development",
+              "PHP",
+              "Laravel",
+              "CodeIgniter 4",
+              "JavaScript",
+              "React.js",
+              "MySQL",
+              "Sistem Informasi Absensi TAAT"
+            ],
+            "sameAs": ["https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.abisuryo.web.id/#website",
+            "url": "https://www.abisuryo.web.id/",
+            "name": "Abi Suryo Negoro",
+            "alternateName": ["Abi Suryo", "Abi"],
+            "description": "Website resmi dan portfolio Abi Suryo Negoro, Backend Developer & Web Developer.",
+            "inLanguage": "id-ID",
+            "publisher": { "@id": "https://www.abisuryo.web.id/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.abisuryo.web.id/#webpage",
+            "url": "https://www.abisuryo.web.id/",
+            "name": "Abi Suryo Negoro | Backend Developer & Web Developer",
+            "description": "Website resmi Abi Suryo Negoro, Backend Developer & Web Developer asal Bogor. Fokus pada PHP, Laravel, CodeIgniter 4, dan MySQL.",
+            "isPartOf": { "@id": "https://www.abisuryo.web.id/#website" },
+            "about": { "@id": "https://www.abisuryo.web.id/#person" },
+            "mainEntity": { "@id": "https://www.abisuryo.web.id/#person" },
+            "inLanguage": "id-ID",
+            "dateModified": "2026-11-28"
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google Search Console: tempelkan tag verifikasi di sini setelah domain ditambahkan. -->
+
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Readable fallback for crawlers and readers without JavaScript. The same
+      content is rendered by React above; nothing here is hidden from users who
+      do run scripts.
+    -->
+    <noscript>
+      <div style="max-width: 68ch; margin: 0 auto; padding: 32px 24px; color: #f0f0f0">
+        <h1>Abi Suryo Negoro</h1>
+        <p>
+          <strong>Backend Developer &amp; Web Developer</strong> — Kalisuren, Tajurhalang,
+          Kabupaten Bogor, Jawa Barat, Indonesia.
+        </p>
+        <p>
+          Website resmi dan portfolio Abi Suryo Negoro, mahasiswa Teknik Informatika
+          Universitas Indraprasta PGRI (Unindra) yang berfokus pada pengembangan aplikasi
+          web dan sistem backend dengan PHP, Laravel, CodeIgniter 4, JavaScript, React.js,
+          dan MySQL.
+        </p>
+
+        <h2>Tentang</h2>
+        <p>
+          Abi Suryo Negoro adalah Backend Developer &amp; Web Developer yang membangun
+          aplikasi web, sistem informasi, dan company profile. Selain mengembangkan
+          proyek, Abi juga memiliki pengalaman mengajar Teknologi Informatika di SMA
+          Negeri 1 Tajurhalang.
+        </p>
+
+        <h2>Pendidikan</h2>
+        <ul>
+          <li>S1 Teknik Informatika, Universitas Indraprasta PGRI (Unindra), 2023 – sekarang.</li>
+          <li>SMAN 1 Tajurhalang, jurusan IPA, 2020 – 2023.</li>
+        </ul>
+
+        <h2>Proyek</h2>
+        <ul>
+          <li>
+            <a href="https://absensitaat.insomnia247.nl/" style="color: #f0f0f0"
+              >Sistem Informasi Absensi TAAT</a
+            >
+            — sistem informasi absensi sekolah untuk pengelolaan kehadiran siswa.
+          </li>
+          <li>
+            <a href="https://followcheck.insomnia247.nl/" style="color: #f0f0f0"
+              >FollowCheck</a
+            >
+            — aplikasi web analisis followers dan following Instagram.
+          </li>
+          <li>
+            <a href="https://rayaabadisaudara.com" style="color: #f0f0f0"
+              >Sistem Keuangan Koperasi RAS</a
+            >
+            — sistem manajemen keuangan simpan pinjam dan investasi koperasi.
+          </li>
+          <li>
+            <a href="https://koperasi-ras.netlify.app/" style="color: #f0f0f0"
+              >Company Profile Koperasi RAS</a
+            >
+            — website profil Koperasi Raya Abadi Saudara.
+          </li>
+          <li>
+            <a href="https://dualcode.vercel.app/" style="color: #f0f0f0">DualCode</a>
+            — platform layanan jasa dengan backend Laravel dan frontend React.
+          </li>
+        </ul>
+
+        <h2>Kontak</h2>
+        <ul>
+          <li>
+            <a href="mailto:suryonegoro2006@gmail.com" style="color: #f0f0f0"
+              >suryonegoro2006@gmail.com</a
+            >
+          </li>
+          <li><a href="https://wa.me/6285719630624" style="color: #f0f0f0">WhatsApp</a></li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/"
+              style="color: #f0f0f0"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a href="/images/cv/CV%20ABI%20SURYO%20NEGORO.pdf" style="color: #f0f0f0"
+              >Unduh CV (PDF)</a
+            >
+          </li>
+        </ul>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

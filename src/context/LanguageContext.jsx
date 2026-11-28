@@ -26,12 +26,12 @@ const translations = {
       title: 'Abi Suryo Negoro',
       alt: 'Foto Abi Suryo Negoro',
       caption: 'Bekerja di sisi server, merakit antarmuka di sisi klien.',
-      place: 'Bogor, Indonesia',
+      place: 'Kalisuren, Bogor, Indonesia',
       role: 'Backend Developer & Web Developer',
       sentence: 'Berfokus pada pengembangan aplikasi web dan sistem backend menggunakan PHP, Laravel, dan CodeIgniter 4.',
       facts: [
         { label: 'Sekarang', value: 'Membangun proyek web dan sistem backend' },
-        { label: 'Kuliah', value: 'S1 Teknik Informatika, semester 7, IPK 3,32' }
+        { label: 'Kuliah', value: 'S1 Teknik Informatika Unindra, semester 7, IPK 3,32' }
       ],
       stack: ['PHP', 'Laravel', 'CodeIgniter 4', 'MySQL', 'React', 'JavaScript'],
       ctaPrimary: 'Lihat proyek',
@@ -47,15 +47,15 @@ const translations = {
       title: 'Halo, saya Abi.',
       dateLine: 'Bogor, November 2026',
       paragraphs: [
-        'Saya Abi Suryo Negoro, mahasiswa semester 7 Teknik Informatika di Universitas Indraprasta PGRI.',
+        'Saya Abi Suryo Negoro, mahasiswa semester 7 Teknik Informatika di Universitas Indraprasta PGRI (Unindra), berasal dari Kalisuren, Tajurhalang, Kabupaten Bogor.',
         'Saya memiliki ketertarikan pada pengembangan aplikasi web, khususnya backend development. Dalam proses pengembangan, saya banyak menggunakan PHP, Laravel, CodeIgniter 4, JavaScript, React.js, dan MySQL.',
         'Saya juga memiliki pengalaman mengajar Teknologi Informatika di SMA Negeri 1 Tajurhalang. Pengalaman tersebut memberikan kesempatan bagi saya untuk berbagi pengetahuan, menyampaikan materi teknologi, serta membimbing siswa dalam mempelajari dasar pengembangan web.',
-        'Saat ini, saya terus mengembangkan kemampuan di bidang web development, membangun berbagai proyek, dan mempelajari teknologi baru untuk menghasilkan solusi digital yang bermanfaat.',
+        'Saat ini, saya terus mengembangkan kemampuan di bidang web development, membangun berbagai proyek seperti Sistem Informasi Absensi TAAT (Abi TAAT), dan mempelajari teknologi baru untuk menghasilkan solusi digital yang bermanfaat.',
         'Saya percaya bahwa proses belajar dan berkembang merupakan bagian penting dari perjalanan seorang developer.'
       ],
       indexLabel: 'Isi surat',
       index: ['Siapa saya', 'Fokus & teknologi', 'Pengalaman mengajar', 'Yang sedang berjalan', 'Cara saya belajar'],
-      portraitAlt: 'Foto profil Abi Suryo Negoro',
+      portraitAlt: 'Foto profil Abi Suryo Negoro, Backend Developer & Web Developer',
       signature: 'Abi Suryo Negoro',
       signRole: 'Backend Developer & Web Developer',
       tearNote: 'Ingin membaca lebih lengkap?',
@@ -75,7 +75,7 @@ const translations = {
         },
         {
           big: '2023 – sekarang',
-          place: 'Universitas Indraprasta PGRI · perguruan tinggi',
+          place: 'Universitas Indraprasta PGRI (Unindra) · perguruan tinggi',
           detail: 'S1 Teknik Informatika · IPK 3,32 · semester 7'
         }
       ]
@@ -117,7 +117,7 @@ const translations = {
       backTitle: 'Terima kasih.',
       backNote: 'Kumpulan foto dari pengalaman mengajar di kelas XI dan XII, SMAN 1 Tajurhalang. Silakan balik lagi kapan saja.',
       zoomLabel: 'Perbesar foto',
-      photoAlt: 'Foto dokumentasi mengajar',
+      photoAlt: 'Dokumentasi kegiatan mengajar Abi Suryo Negoro',
       lightbox: {
         close: 'Tutup foto',
         zoomIn: 'Perbesar',
@@ -135,8 +135,8 @@ const translations = {
       items: [
         {
           title: 'Sistem Informasi Absensi TAAT',
-          shortDesc: 'Aplikasi sistem informasi absensi sekolah untuk pengelolaan data kehadiran siswa secara digital.',
-          fullDesc: 'Aplikasi sistem informasi absensi sekolah yang dikembangkan untuk membantu pengelolaan data kehadiran siswa dan aktivitas administrasi sekolah secara digital. Sistem ini menyediakan pengelolaan data siswa, guru, kelas, serta pencatatan dan pemantauan kehadiran.'
+          shortDesc: 'Sistem informasi absensi sekolah untuk pengelolaan data kehadiran siswa secara digital, dikembangkan oleh Abi Suryo Negoro.',
+          fullDesc: 'Aplikasi sistem informasi absensi sekolah yang dikembangkan untuk membantu pengelolaan data kehadiran siswa dan aktivitas administrasi sekolah secara digital. Sistem ini menyediakan pengelolaan data siswa, guru, kelas, serta pencatatan dan pemantauan kehadiran. Proyek ini dibangun dengan Laravel dan MySQL.'
         },
         {
           title: 'FollowCheck – Instagram Follower Analyzer',
@@ -162,7 +162,7 @@ const translations = {
     },
     cta: {
       title: 'Mari Terhubung.',
-      intro: 'Saya Abi Suryo Negoro, Backend Developer yang tertarik pada pengembangan aplikasi web dan solusi digital. Terbuka untuk peluang kerja, kolaborasi proyek, dan diskusi seputar teknologi.',
+      intro: 'Saya Abi Suryo Negoro, Backend Developer & Web Developer yang tertarik pada pengembangan aplikasi web dan solusi digital. Terbuka untuk peluang kerja, kolaborasi proyek, dan diskusi seputar teknologi.',
       ask: 'Punya ide atau ingin bekerja sama? Hubungi saya melalui email atau WhatsApp.',
       email: 'Kirim Email',
       emailHref: 'mailto:suryonegoro2006@gmail.com?subject=Kolaborasi%20dan%20Peluang%20Kerja',
@@ -176,7 +176,7 @@ const translations = {
       address: [
         { label: 'suryonegoro2006@gmail.com', href: 'mailto:suryonegoro2006@gmail.com', icon: 'mail' },
         { label: '+62 857 1963 0624', href: 'tel:+6285719630624', icon: 'phone' },
-        { label: 'Bogor, Jawa Barat', href: 'https://maps.google.com/?q=Bogor,Jawa+Barat', icon: 'pin' }
+        { label: 'Kalisuren, Tajurhalang, Bogor', href: 'https://maps.google.com/?q=Kalisuren,Tajurhalang,Bogor', icon: 'pin' }
       ],
       socials: [
         { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
@@ -215,12 +215,12 @@ const translations = {
       title: 'Abi Suryo Negoro',
       alt: 'Portrait of Abi Suryo Negoro',
       caption: 'Working server-side, assembling the interface on the client.',
-      place: 'Bogor, Indonesia',
+      place: 'Kalisuren, Bogor, Indonesia',
       role: 'Backend Developer & Web Developer',
       sentence: 'Focused on building web applications and backend systems with PHP, Laravel, and CodeIgniter 4.',
       facts: [
         { label: 'Now', value: 'Building web projects and backend systems' },
-        { label: 'Study', value: 'BSc Informatics, semester 7, GPA 3.32' }
+        { label: 'Study', value: 'BSc Informatics, Unindra, semester 7, GPA 3.32' }
       ],
       stack: ['PHP', 'Laravel', 'CodeIgniter 4', 'MySQL', 'React', 'JavaScript'],
       ctaPrimary: 'See projects',
@@ -236,10 +236,10 @@ const translations = {
       title: 'Hello, I\'m Abi.',
       dateLine: 'Bogor, November 2026',
       paragraphs: [
-        'I am Abi Suryo Negoro, a 7th-semester Informatics Engineering student at Universitas Indraprasta PGRI.',
+        'I am Abi Suryo Negoro, a 7th-semester Informatics Engineering student at Universitas Indraprasta PGRI (Unindra), originally from Kalisuren, Tajurhalang, Bogor Regency.',
         'I am drawn to web application development, especially backend development. In practice that means PHP, Laravel, CodeIgniter 4, JavaScript, React.js, and MySQL.',
         'I also have experience teaching Informatics Technology at SMA Negeri 1 Tajurhalang. That gave me the chance to share what I know, explain technology to a class, and guide students through the basics of web development.',
-        'Right now I keep developing my web development skills, building projects, and learning new technologies to produce digital solutions that are actually useful.',
+        'Right now I keep developing my web development skills, building projects such as the TAAT School Attendance Information System (Abi TAAT), and learning new technologies to produce digital solutions that are actually useful.',
         'I believe learning and improving are an essential part of the journey of a developer.'
       ],
       indexLabel: 'In this letter',
@@ -264,7 +264,7 @@ const translations = {
         },
         {
           big: '2023 – present',
-          place: 'Universitas Indraprasta PGRI · university',
+          place: 'Universitas Indraprasta PGRI (Unindra) · university',
           detail: 'BSc Informatics · GPA 3.32 · semester 7'
         }
       ]
@@ -306,7 +306,7 @@ const translations = {
       backTitle: 'Thank you.',
       backNote: 'Photographs from teaching grades XI and XII at SMAN 1 Tajurhalang. Come back and turn through them any time.',
       zoomLabel: 'Enlarge photo',
-      photoAlt: 'Teaching documentation photo',
+      photoAlt: 'Teaching documentation photo of Abi Suryo Negoro',
       lightbox: {
         close: 'Close photo',
         zoomIn: 'Zoom in',
@@ -324,8 +324,8 @@ const translations = {
       items: [
         {
           title: 'TAAT School Attendance Information System',
-          shortDesc: 'School attendance information system application for digital student attendance management.',
-          fullDesc: 'A school attendance information system application developed to help manage student attendance data and school administrative activities digitally. This system provides management of student, teacher, class data, and attendance monitoring.'
+          shortDesc: 'School attendance information system for digital student attendance management, developed by Abi Suryo Negoro.',
+          fullDesc: 'A school attendance information system application developed to help manage student attendance data and school administrative activities digitally. This system provides management of student, teacher, class data, and attendance monitoring. The project is built with Laravel and MySQL.'
         },
         {
           title: 'FollowCheck – Instagram Follower Analyzer',
@@ -351,7 +351,7 @@ const translations = {
     },
     cta: {
       title: 'Let\'s connect.',
-      intro: 'I am Abi Suryo Negoro, a Backend Developer interested in web applications and digital solutions. Open to job opportunities, project collaborations, and conversations about technology.',
+      intro: 'I am Abi Suryo Negoro, a Backend Developer & Web Developer interested in web applications and digital solutions. Open to job opportunities, project collaborations, and conversations about technology.',
       ask: 'Have an idea, or want to work together? Reach me by email or WhatsApp.',
       email: 'Send Email',
       emailHref: 'mailto:suryonegoro2006@gmail.com?subject=Kolaborasi%20dan%20Peluang%20Kerja',
@@ -365,7 +365,7 @@ const translations = {
       address: [
         { label: 'suryonegoro2006@gmail.com', href: 'mailto:suryonegoro2006@gmail.com', icon: 'mail' },
         { label: '+62 857 1963 0624', href: 'tel:+6285719630624', icon: 'phone' },
-        { label: 'Bogor, West Java', href: 'https://maps.google.com/?q=Bogor,Jawa+Barat', icon: 'pin' }
+        { label: 'Kalisuren, Tajurhalang, Bogor', href: 'https://maps.google.com/?q=Kalisuren,Tajurhalang,Bogor', icon: 'pin' }
       ],
       socials: [
         { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },

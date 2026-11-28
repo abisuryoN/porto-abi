@@ -1,0 +1,7 @@
+# robots.txt — https://www.abisuryo.web.id
+# Semua halaman publik boleh diindeks. Tidak ada area privat di situs ini.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.abisuryo.web.id/sitemap.xml
