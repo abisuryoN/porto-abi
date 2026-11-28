@@ -474,11 +474,12 @@ img { display: block; max-width: 100%; }
 }
 .letter-tear a:hover { color: var(--accent); border-color: var(--accent); }
 
-/* ======== ABOUT ON A PHONE: the same open book, two pages at a time ======== */
+/* ======== ABOUT ON A PHONE: the same open book, turned leaf by leaf ======== */
 /* Stacked, the letter ran to three screens of scrolling. Here it is poured into
-   columns one page wide and the spread slides along them, so the section is one
-   fixed height — a book held in two hands, with the fold down the middle and the
-   index and signature where the desktop puts them, at the end of the letter. */
+   columns one page wide — the browser breaks them, the way a typesetter would —
+   and bound as a book with the fold down the middle. A turn carries the right
+   page over the spine exactly as the documentation book does: the paper lifts,
+   swings, and lands on the left, uncovering the next leaf. Nothing slides. */
 @media (max-width: 860px) {
   .letter-section { padding: 56px 0; }
 
@@ -491,13 +492,70 @@ img { display: block; max-width: 100%; }
     box-shadow: 6px 6px 0 -1px #d9d5cc, 0 30px 50px -40px rgba(0, 0, 0, 0.8);
   }
 
-  /* Two pages, and the fold where they meet. */
+  /* The scene the leaves turn in, and the clip that keeps a page from swinging
+     out past the edge of the book. */
   .mb-viewport {
     position: relative; overflow: hidden;
     height: clamp(330px, 54svh, 440px);
+    perspective: 1800px;
+    perspective-origin: 50% 44%;
     touch-action: pan-y;
   }
-  .mb-spine {
+  .mb-stage {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  /* The inside of the front cover: the first page of the letter, in the left
+     half, and the one page no turn ever carries. */
+  .mb-fixed {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 50%;
+    overflow: hidden; background: var(--paper);
+  }
+
+  /* A leaf is half the book, hinged on the spine, with a page on each side. The
+     fractional lift is the book's trick for keeping leaves stacked in order in
+     the 3D scene, where z-index alone is not enough. */
+  .mb-leaf {
+    position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transform: translateZ(calc((var(--n) - var(--i)) * 0.5px)) rotateY(0deg);
+    /* The same turn as the documentation book: slow off the spine, settling at
+       the end, so it reads as paper being carried over rather than a slide. */
+    transition: transform 0.82s cubic-bezier(0.36, 0.06, 0.24, 1);
+    will-change: transform;
+  }
+  .mb-leaf[data-flipped='true'] {
+    transform: translateZ(calc(var(--i) * 0.5px)) rotateY(-180deg);
+  }
+
+  /* One side of a leaf. The back is turned to face away, so the two faces are
+     never seen at once — which is what makes it a sheet and not a card. */
+  .mb-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--paper); color: var(--paper-ink);
+    overflow: hidden;
+  }
+  .mb-face-front { transform: translateZ(0.4px); }
+  .mb-face-back { transform: rotateY(180deg) translateZ(0.4px); }
+  /* The fold: a soft shadow down the edge that meets the spine. */
+  .mb-face::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 14%;
+    pointer-events: none;
+  }
+  .mb-face-front::after {
+    left: 0;
+    background: linear-gradient(to right, rgba(26, 24, 21, 0.13), rgba(26, 24, 21, 0));
+  }
+  .mb-face-back::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(26, 24, 21, 0.13), rgba(26, 24, 21, 0));
+  }
+
+  /* The gutter, where the two pages meet. */
+  .mb-fold {
     position: absolute; top: 0; bottom: 0; left: 50%;
     width: clamp(22px, 7vw, 40px); transform: translateX(-50%);
     background: linear-gradient(
@@ -509,13 +567,15 @@ img { display: block; max-width: 100%; }
   }
 
   /* The text, broken into pages by the browser. The page width is measured in
-     JS; the fallback keeps two columns before the first measurement lands. */
+     JS; the fallback keeps two pages before the first measurement lands. Each
+     face is a one-page window onto this flow, shifted to the column it shows. */
   .mb-flow {
-    height: 100%;
+    position: absolute; top: 0; left: 0; height: 100%;
+    width: calc(var(--mb-page, 150px) * 40);
     column-width: var(--mb-page, 150px);
     column-gap: 0;
     column-fill: auto;
-    will-change: transform;
+    transform: translateX(calc(var(--mb-col, 0) * var(--mb-page, 150px) * -1));
   }
   /* The page's margin, drawn by each block: the columns sit flush, so the text
      has to stop short of the fold on both sides. */
@@ -538,21 +598,9 @@ img { display: block; max-width: 100%; }
     orphans: 2; widows: 2;
   }
 
+  /* The letter closes with the note and the signature, kept whole: a tear-note
+     split across a page break is no longer a note. */
   .mb-aside { break-inside: avoid; margin-top: 4px; }
-  .mb-index-title {
-    margin: 0 0 5px;
-    font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 0.6875rem; font-weight: 700; color: #6b655a;
-  }
-  .mb-index { list-style: none; margin: 0 0 10px; padding: 0; }
-  .mb-index-item {
-    display: block; width: 100%; padding: 2px 0;
-    border: 0; background: none; cursor: pointer; text-align: left;
-    font-family: 'Source Serif 4', Georgia, serif; font-size: 0.75rem; line-height: 1.35;
-    color: var(--paper-ink);
-    transition: color 0.2s ease;
-  }
-  .mb-index-item:hover { color: var(--accent); }
 
   .mb-tear { display: flex; flex-direction: column; gap: 5px; }
   .mb-tear span { font-size: 0.75rem; color: #5c574d; }
@@ -596,8 +644,7 @@ img { display: block; max-width: 100%; }
   .mb-flow > * { padding-inline: 9px; }
   .mb-para { font-size: 0.78125rem; line-height: 1.52; }
   .mb-head h2 { font-size: 1rem; }
-  .mb-index-item { font-size: 0.71875rem; }
-  .mb-spine { width: 16px; }
+  .mb-fold { width: 16px; }
 }
 
 /* ======== EDUCATION: two milestones on a flight path ======== */
@@ -1334,7 +1381,7 @@ img { display: block; max-width: 100%; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-tilt, .hero-marks { transform: none !important; }
   /* The book still turns, it just arrives instead of travelling. */
-  .leaf, .book { transition: none; }
+  .leaf, .book, .mb-leaf { transition: none; }
   /* Same for the projects: the next one is simply there. */
   .proj-track { transition: none; }
   .letter-body p, .edu-dot, .book-btn, .cover-open { transition: none; }

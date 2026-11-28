@@ -1,6 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import gsap from 'gsap';
 import profile from '../assets/profile.png';
 import { useLanguage } from '../context/LanguageContext';
 import useMediaQuery from '../hooks/useMediaQuery';
@@ -12,6 +11,46 @@ function LetterParagraph({ text, index, active }) {
 }
 
 const pad = (value) => String(value).padStart(2, '0');
+
+// Kept in one place: the CSS transition and the lock that stops a second tap
+// from starting a turn the paper has not finished.
+const TURN_MS = 820;
+
+/**
+ * One face of the phone book: a one-page window onto the letter, shifted to the
+ * column it has to show. Every face carries the whole text and lets the browser
+ * set it into pages, so the letter is broken by a typesetter rather than by a
+ * count — and a turn can carry real paper instead of sliding a strip of it.
+ */
+function LetterFlow({ about, column }) {
+  return (
+    <div className="mb-flow" style={{ '--mb-col': column }}>
+      <header className="mb-head">
+        <h2>{about.title}</h2>
+        <p className="mb-date">{about.dateLine}</p>
+      </header>
+
+      {about.paragraphs.map((text) => (
+        <p className="mb-para" key={text}>{text}</p>
+      ))}
+
+      <div className="mb-aside">
+        <div className="mb-tear">
+          <span>{about.tearNote}</span>
+          <a href={about.downloadCvHref} download>{about.downloadCvLabel}</a>
+        </div>
+      </div>
+
+      <div className="mb-sign">
+        <img src={profile} alt={about.portraitAlt} loading="lazy" />
+        <div>
+          <div className="mb-sign-name">{about.signature}</div>
+          <div className="mb-sign-role">{about.signRole}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /**
  * The letter, set as an open book: the first paragraphs on the left page, the
@@ -98,19 +137,24 @@ function LetterSpread({ about }) {
   );
 }
 /**
- * The same letter on a phone — and still an open book.
+ * The same letter on a phone — and still a real book.
  *
  * Stacked, five paragraphs made the section a column three screens long, so the
  * text is poured into columns exactly one page wide (the browser does the
- * breaking, the way a typesetter would) and the spread slides along them two
- * pages at a time. The book is one fixed height, the fold runs down the middle,
- * and the index and the signature sit where the desktop puts them: at the end of
- * the letter, in reach of a turn.
+ * breaking, the way a typesetter would) and bound as a book with the fold down
+ * the middle. A turn carries the right-hand page over the spine the way the
+ * documentation book does: the paper lifts, swings and lands on the left,
+ * uncovering the next leaf. Nothing slides sideways.
+ *
+ * Each face of each leaf is a one-page window onto that same flow, shifted to
+ * the column it has to show — so the pages are still broken by the browser, but
+ * what turns is a sheet of paper rather than a strip of text.
  */
 function PhoneLetter({ about }) {
-  const flowRef = useRef(null);
+  const viewportRef = useRef(null);
+  const lockRef = useRef(false);
   const touchRef = useRef(0);
-  const [spreads, setSpreads] = useState(1);
+  const [columns, setColumns] = useState(0);
   const [index, setIndex] = useState(0);
 
   // A percentage is not a legal column width, so the page is measured and
@@ -118,32 +162,32 @@ function PhoneLetter({ about }) {
   // needed. Run before paint: the first frame already shows two pages instead of
   // one long column.
   useLayoutEffect(() => {
-    const flow = flowRef.current;
-    if (!flow) return undefined;
+    const viewport = viewportRef.current;
+    if (!viewport) return undefined;
 
     const measure = () => {
-      const width = flow.clientWidth;
+      const width = viewport.clientWidth;
       if (!width) return;
 
       const page = Math.floor(width / 2);
-      flow.style.setProperty('--mb-page', `${page}px`);
+      viewport.style.setProperty('--mb-page', `${page}px`);
 
-      // Counted from the last block, not from scrollWidth: scrollWidth rounds up
-      // to a whole column and would promise a spread that holds nothing. The two
-      // boxes are measured in the same (possibly sliding) frame, so the offset is
-      // the column's, not the viewport's.
-      const last = flow.lastElementChild;
-      const used = last
+      // Read back after the variable has landed, so the flow is already set at
+      // the new page width. Counted from the last block, not from scrollWidth:
+      // the blocks are full-width, so the last one's right edge is the end of the
+      // last column the text reached.
+      const flow = viewport.querySelector('.mb-flow');
+      const last = flow?.lastElementChild;
+      const used = last && flow
         ? last.getBoundingClientRect().right - flow.getBoundingClientRect().left
         : page;
-      const columns = Math.max(1, Math.ceil(used / page - 0.02));
 
-      setSpreads(Math.max(1, Math.ceil(columns / 2)));
+      setColumns(Math.max(1, Math.ceil(used / page - 0.02)));
     };
 
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(flow);
+    observer.observe(viewport);
     // The page's height changes with the address bar as well as its width, and a
     // taller page holds more text: the column count has to be re-read for that.
     window.addEventListener('resize', measure);
@@ -156,36 +200,36 @@ function PhoneLetter({ about }) {
     };
   }, [about]);
 
-  // A narrower window means fewer spreads, and the index kept from the wider one
+  // Two columns to a spread, so an odd last column leaves the right-hand page
+  // blank rather than hiding the text that is there.
+  const spreads = Math.max(1, Math.ceil(columns / 2));
+
+  // A narrower window means fewer spreads, and the turn kept from the wider one
   // may now point past the end. Clamped on the way out instead of written back in
   // an effect: the stored turn can stay as it was, the reader never sees it.
   const view = Math.min(index, spreads - 1);
 
-  // The turn: the spread travels exactly one book-width, so the next two
-  // columns land where the last two were.
-  useLayoutEffect(() => {
-    const flow = flowRef.current;
-    if (!flow) return undefined;
+  // Leaf j carries the right page of spread j on its front and the left page of
+  // the spread after it on its back — the order a bound book has. The first page
+  // is not on a leaf at all: it is the inside of the front cover.
+  const leaves = useMemo(
+    () => Array.from({ length: spreads }, (_, j) => ({ front: j * 2 + 1, back: j * 2 + 2 })),
+    [spreads],
+  );
 
-    const xPercent = -view * 100;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(flow, { xPercent });
-      return undefined;
-    }
-
-    const tween = gsap.to(flow, {
-      xPercent,
-      duration: 0.62,
-      ease: 'power3.inOut',
-      overwrite: true,
-    });
-
-    return () => tween.kill();
-  }, [view]);
-
+  // One turn at a time. The lock is held for as long as the leaf is in the air,
+  // so a second tap cannot start a turn from a spread the paper has not reached.
   const step = (direction) => {
-    setIndex(Math.min(Math.max(view + direction, 0), spreads - 1));
+    if (lockRef.current) return;
+
+    const to = Math.min(Math.max(view + direction, 0), spreads - 1);
+    if (to === view) return;
+
+    lockRef.current = true;
+    setIndex(to);
+    window.setTimeout(() => {
+      lockRef.current = false;
+    }, TURN_MS + 60);
   };
 
   const onTouchStart = (event) => {
@@ -198,67 +242,72 @@ function PhoneLetter({ about }) {
     step(delta < 0 ? 1 : -1);
   };
 
-  // An entry names a paragraph, and that paragraph may be two turns away: the
-  // entry takes the reader to the spread the paragraph starts on. Both boxes are
-  // measured in the same (possibly sliding) frame, so the offset is the column's,
-  // not the viewport's.
-  const jumpTo = (position) => {
-    const flow = flowRef.current;
-    const paragraph = flow?.querySelectorAll('.mb-para')[position];
-    if (!flow || !paragraph) return;
-
-    const page = flow.clientWidth / 2;
-    if (!page) return;
-
-    const column = Math.round(
-      (paragraph.getBoundingClientRect().left - flow.getBoundingClientRect().left) / page,
-    );
-
-    setIndex(Math.min(Math.max(Math.floor(column / 2), 0), spreads - 1));
-  };
-
   return (
     <div className="mb-wrap reveal">
       <article className="mb-book">
-        <div className="mb-viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <div className="mb-flow" ref={flowRef}>
-            <header className="mb-head">
-              <h2>{about.title}</h2>
-              <p className="mb-date">{about.dateLine}</p>
-            </header>
-
-            {about.paragraphs.map((text) => (
-              <p className="mb-para" key={text}>{text}</p>
-            ))}
-
-            <div className="mb-aside">
-              <p className="mb-index-title">{about.indexLabel}</p>
-              <ol className="mb-index">
-                {about.index.map((entry, position) => (
-                  <li key={entry}>
-                    <button type="button" className="mb-index-item" onClick={() => jumpTo(position)}>
-                      {entry}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="mb-tear">
-                <span>{about.tearNote}</span>
-                <a href={about.downloadCvHref} download>{about.downloadCvLabel}</a>
-              </div>
+        <div
+          className="mb-viewport"
+          ref={viewportRef}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          <div className="mb-stage">
+            {/* The inside of the front cover: the first page of the letter, in
+                the left half, and the one page a turn never carries. */}
+            <div
+              className="mb-fixed"
+              aria-hidden={view !== 0}
+              inert={view !== 0 ? true : undefined}
+            >
+              <LetterFlow about={about} column={0} />
             </div>
 
-            <div className="mb-sign">
-              <img src={profile} alt={about.portraitAlt} loading="lazy" />
-              <div>
-                <div className="mb-sign-name">{about.signature}</div>
-                <div className="mb-sign-role">{about.signRole}</div>
-              </div>
-            </div>
+            {leaves.map((leaf, j) => {
+              const flipped = j < view;
+              // Only the two faces actually lying open are read aloud or
+              // reachable by Tab; the rest of the block stays hidden.
+              const frontShown = j === view;
+              const backShown = j === view - 1;
+              // One leaf either side of the spread keeps its text: further out
+              // the face is bare paper until the book reaches it.
+              const carried = j >= view - 1 && j <= view + 1;
+
+              return (
+                <div
+                  className="mb-leaf"
+                  key={j}
+                  data-flipped={flipped}
+                  style={{
+                    '--i': j,
+                    '--n': leaves.length,
+                    zIndex: flipped ? 40 + j : 40 - j,
+                  }}
+                >
+                  <div
+                    className="mb-face mb-face-front"
+                    aria-hidden={!frontShown}
+                    inert={!frontShown ? true : undefined}
+                  >
+                    {carried && leaf.front < columns && (
+                      <LetterFlow about={about} column={leaf.front} />
+                    )}
+                  </div>
+
+                  <div
+                    className="mb-face mb-face-back"
+                    aria-hidden={!backShown}
+                    inert={!backShown ? true : undefined}
+                  >
+                    {carried && leaf.back < columns && (
+                      <LetterFlow about={about} column={leaf.back} />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          <span className="mb-spine" aria-hidden="true" />
+          <span className="mb-fold" aria-hidden="true" />
         </div>
       </article>
 
