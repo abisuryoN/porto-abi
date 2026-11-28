@@ -577,63 +577,93 @@ img { display: block; max-width: 100%; }
   .edu-facts { gap: 36px; }
 }
 
-/* ======== SKILLS: one printed table, logo and name and what it is ======== */
-.skills-section { padding: 0 0 clamp(48px, 6vw, 80px); }
+/* ======== SKILLS: the stack as a grid of four boxes ======== */
+/* The stack used to be eleven rows of a printed table: half a screen of scrolling
+   for a list short enough to take in at once. Now each kind is its own box on a
+   2x2 grid - a label and its marks - so the section is scanned by group instead of
+   read line by line. */
+/* The gap down to the book is deliberately wider than the one above it: the
+   chapter changes here, and the extra air is what marks the turn. */
+.skills-section { padding: 0 0 clamp(64px, 9vw, 136px); }
 .skills-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: 12px 48px; margin-bottom: clamp(24px, 3vw, 40px);
 }
 .skills-note { margin: 0; color: var(--muted); font-size: var(--step-body); max-width: 46ch; }
 
-.skills-table {
-  width: 100%; border-collapse: collapse; table-layout: fixed;
+.skills-grid {
+  margin: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 1.1vw, 14px);
 }
-.skills-caption {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
+/* Two boxes across as soon as there is room for them: side by side the grid fills
+   the page's width, where one box per line would leave the marks huddled at the
+   left of a card as wide as the screen. Both boxes of a row, and both rows, are the
+   same height - one mark is drawn a shade taller than the rest, and without this
+   the second row would sit 5px lower than the first and the grid would stop
+   reading as a grid. */
+@media (min-width: 601px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
 }
-.skills-table thead th {
-  padding: 0 0 10px; text-align: left; vertical-align: bottom;
+/* Every box is the same plate, so the grid reads as one object rather than four
+   loose lists. The marks sit in a row inside the box: a box then grows with the
+   number of *lines* its marks need, not the number of marks, which is what keeps
+   "Basis data" (one item) from standing as a tall empty slab beside "Perkakas". */
+.skills-card {
+  display: flex; flex-direction: column; gap: clamp(10px, 1.1vw, 14px);
+  min-width: 0; padding: clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 24px);
+  background: var(--field); border-radius: var(--radius);
+}
+.skills-card-title {
+  color: var(--muted);
   font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-size: var(--step-tiny); font-weight: 600; color: var(--muted);
-  border-bottom: 1px solid #2c2c2c;
+  font-size: var(--step-small); font-weight: 500; line-height: 1.3;
 }
-.skills-table thead th:last-child { width: 34%; text-align: right; }
+.skills-card-items { margin: 0; min-width: 0; }
 
-.skills-table tbody tr {
-  border-bottom: 1px solid #1f1f1f;
-  transition: background-color 0.2s ease;
+/* Marks and words, no chips - the same pattern the project stack uses, so the two
+   lists on the page look like they were written by the same hand. */
+.skills-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 9px clamp(18px, 2vw, 28px);
 }
-.skills-table tbody tr:hover { background: #101010; }
-.skills-table tbody th,
-.skills-table tbody td { padding: clamp(11px, 1.3vw, 15px) 0; }
-
-.skills-cell { display: flex; align-items: center; gap: 14px; }
-.skills-logo {
-  display: inline-flex; align-items: center; gap: 3px;
-  font-size: 1.375rem; line-height: 0; flex: none;
+/* In a card wide enough for it, the marks share the box instead of bunching at its
+   left edge: one column per item, so PHP, JavaScript and HTML & CSS line up with
+   Laravel, CodeIgniter 4 and React.js in the box beside, and the card's right side
+   stops looking like leftover room. Only above 1100px - below that the columns
+   get narrow enough to break "CodeIgniter 4" and "VS Code" mid-name, so the marks
+   fall back to wrapping as one line of text. */
+@media (min-width: 1100px) {
+  .skills-list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 9px clamp(12px, 1.4vw, 20px);
+  }
 }
-.skills-name {
+.skills-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--ink);
   font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-size: var(--step-body); font-weight: 600; color: var(--field-ink);
-  letter-spacing: -0.01em;
+  font-size: var(--step-small); font-weight: 500; line-height: 1.3;
 }
-.skills-kind {
-  text-align: right; font-size: var(--step-small); color: var(--muted);
-  font-style: italic;
+.skills-item-mark {
+  display: inline-flex; align-items: center; gap: 2px;
+  /* 17px: the marks keep their detail (MySQL's dolphin, CodeIgniter's flame) at
+     the size a box of this weight can hold without the icon becoming the subject. */
+  font-size: 1.0625rem; line-height: 0; flex: none;
 }
 
-@media (max-width: 720px) {
-  .skills-table thead th:last-child { width: 46%; }
-  .skills-logo { font-size: 1.25rem; }
-  .skills-cell { gap: 11px; }
+/* On a phone two columns would leave each box too narrow for its marks, so below
+   600px the grid drops to one box per line and the four groups read down the page. */
+@media (max-width: 600px) {
+  .skills-card { padding: 15px 16px; }
+  .skills-list { gap: 8px 16px; }
 }
 
 /* ======== TEACHING: the documentation book ======== */
 /* Slightly lighter ground: the chapter the waves mark. */
 .book-section {
   background: var(--field);
-  padding: clamp(48px, 6vw, 80px) 0 calc(clamp(48px, 6vw, 80px) + var(--wave-h));
+  padding: clamp(64px, 8vw, 120px) 0 calc(clamp(48px, 6vw, 80px) + var(--wave-h));
 }
 .book-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -746,6 +776,8 @@ img { display: block; max-width: 100%; }
 }
 .book-zone-prev { left: 0; }
 .book-zone-next { right: 0; }
+/* Over a photograph the same zone opens the viewer instead of turning the page. */
+.book-zone[data-zoom='true'] { cursor: zoom-in; }
 .book-zone:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; }
 
 .book-controls { display: flex; align-items: center; gap: 18px; }
@@ -771,7 +803,73 @@ img { display: block; max-width: 100%; }
   .book-head { flex-direction: column; align-items: flex-start; }
 }
 
-/* --- a page: photograph, caption, number, printed margins --- */
+/* ======== PHOTO VIEWER: one photograph, held up to the light ======== */
+/* Above the navbar (100) and the phone menu (200): nothing may sit on top of a
+   photograph that has been opened. */
+.lb {
+  position: fixed; inset: 0; z-index: 300;
+  display: flex; flex-direction: column;
+  /* Solid, not translucent: the white page of the book behind shows through even a
+     couple of percent of alpha, and a blurred white slab under the photograph reads
+     as a smudge. A viewer's ground is meant to disappear. */
+  background: #080808;
+  animation: lb-fade 0.22s ease both;
+}
+/* The stage scrolls, so a zoomed photograph is panned with the wheel, a trackpad
+   or a swipe. `safe` centring keeps its top-left corner reachable once the picture
+   is larger than the screen. */
+.lb-stage {
+  flex: 1; min-height: 0;
+  display: flex; justify-content: safe center; align-items: safe center;
+  overflow: auto; overscroll-behavior: contain;
+  padding: clamp(56px, 7vw, 84px) clamp(16px, 4vw, 64px) clamp(72px, 8vw, 96px);
+}
+.lb-img {
+  flex: none; width: auto; height: auto;
+  max-width: calc(100% * var(--z, 1));
+  max-height: calc(100% * var(--z, 1));
+  border-radius: 2px;
+  box-shadow: 0 40px 90px -50px #000;
+  transition: max-width 0.22s ease, max-height 0.22s ease;
+  animation: lb-rise 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.lb-close {
+  position: absolute; top: clamp(12px, 2vw, 20px); right: clamp(12px, 2vw, 20px);
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid #333; border-radius: 50%;
+  background: rgba(20, 20, 20, 0.82); color: #f2efe8;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.lb-close:hover { border-color: var(--accent); color: var(--accent); }
+.lb-bar {
+  position: absolute; left: 50%; bottom: clamp(14px, 2.4vw, 26px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 5px 8px;
+  border: 1px solid #2f2f2f; border-radius: 999px;
+  background: rgba(20, 20, 20, 0.82);
+}
+.lb-btn {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: transparent;
+  color: #f2efe8; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lb-btn:hover:not(:disabled) { background: #2a2a2a; color: var(--accent); }
+.lb-btn:disabled { opacity: 0.3; cursor: default; }
+.lb-close:focus-visible, .lb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lb-zoom {
+  min-width: 5ch; text-align: center;
+  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--step-tiny); letter-spacing: 0.08em; color: #cfcac0;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-rise {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- a page: the photograph, and the printed margin around it --- */
 .bk-page {
   position: relative; height: 100%;
   display: flex; flex-direction: column;
@@ -788,23 +886,13 @@ img { display: block; max-width: 100%; }
 }
 .bk-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
 
-.bk-caption {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-  margin-top: clamp(12px, 1.6vw, 18px);
-}
-.bk-caption-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.bk-caption-title {
-  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-size: var(--step-small); font-weight: 700; letter-spacing: -0.01em;
-}
-.bk-caption-meta { font-size: var(--step-tiny); color: #5c574d; }
-/* A folio, the way a printed book numbers its pages: bare, unpadded, in the
-   outer corner. */
-.bk-folio {
-  font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
-  font-size: var(--step-tiny); color: #6b655a;
-  font-variant-numeric: tabular-nums; padding-bottom: 2px;
-}
+/* A plate, not a figure: no caption and no folio, so the photograph is the whole
+   of the page and the paper margin is the only frame it gets. */
+.bk-photo { padding: clamp(12px, 1.8vw, 26px); }
+.bk-photo .bk-img img { cursor: zoom-in; }
+/* The turn zone over the page swallows the mouse click, so the ring is what tells
+   a keyboard user the photograph can be opened. */
+.bk-photo .bk-img img:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* --- the cover --- */
 .bk-cover { padding: 0; }
@@ -1126,6 +1214,9 @@ img { display: block; max-width: 100%; }
   /* Same for the projects: the next one is simply there. */
   .proj-track { transition: none; }
   .letter-body p, .edu-dot, .book-btn, .cover-open { transition: none; }
+  /* The viewer still opens, it just arrives without the fade. */
+  .lb, .lb-img { animation: none; }
+  .lb-img { transition: none; }
   /* The bar still folds, it just does not travel to get there. */
   .navbar, .navbar-inner, .navbar-reveal { transition: none; }
 }

@@ -80,9 +80,8 @@ const translations = {
     },
     skills: {
       title: 'Kemampuan',
-      note: 'Teknologi yang dipakai sehari-hari, dan jenisnya masing-masing.',
-      columns: { tech: 'Teknologi', kind: 'Jenis' },
-      kinds: {
+      note: 'Teknologi yang saya pakai dalam pengembangan aplikasi dan sistem.',
+      groups: {
         language: 'Bahasa pemrograman',
         framework: 'Framework',
         database: 'Basis data',
@@ -114,29 +113,14 @@ const translations = {
       prevLabel: 'Halaman sebelumnya',
       nextLabel: 'Halaman berikutnya',
       backTitle: 'Terima kasih.',
-      backNote: 'Empat catatan dari pengalaman mengajar di kelas XI dan XII, SMAN 1 Tajurhalang. Silakan balik lagi kapan saja.',
-      tiles: [
-        { 
-          values: ['Kelas XII', 'HTML & CSS', '24 siswa', 'Praktikum'],
-          datePlace: ['Agustus 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Foto: Abi Suryo Negoro'
-        },
-        { 
-          values: ['Kelas XI', 'JavaScript Dasar', '28 siswa', 'Praktikum'],
-          datePlace: ['September 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Foto: Abi Suryo Negoro'
-        },
-        { 
-          values: ['Kelas XII', 'Pemrograman Web', '24 siswa', 'Proyek Akhir'],
-          datePlace: ['Oktober 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Foto: Abi Suryo Negoro'
-        },
-        { 
-          values: ['Kelas XI', 'Struktur Data', '28 siswa', 'Latihan'],
-          datePlace: ['November 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Foto: Abi Suryo Negoro'
-        }
-      ]
+      backNote: 'Kumpulan foto dari pengalaman mengajar di kelas XI dan XII, SMAN 1 Tajurhalang. Silakan balik lagi kapan saja.',
+      zoomLabel: 'Perbesar foto',
+      photoAlt: 'Foto dokumentasi mengajar',
+      lightbox: {
+        close: 'Tutup foto',
+        zoomIn: 'Perbesar',
+        zoomOut: 'Perkecil'
+      }
     },
     projects: {
       title: 'Portofolio Proyek',
@@ -283,13 +267,12 @@ const translations = {
     },
     skills: {
       title: 'Skills',
-      note: 'The technologies I use daily, and what each one actually is.',
-      columns: { tech: 'Technology', kind: 'Kind' },
-      kinds: {
-        language: 'Programming language',
-        framework: 'Framework',
+      note: 'The technologies I use to build applications and systems.',
+      groups: {
+        language: 'Programming languages',
+        framework: 'Frameworks',
         database: 'Database',
-        tool: 'Tool'
+        tool: 'Development tools'
       },
       items: [
         { name: 'PHP', kind: 'language' },
@@ -317,29 +300,14 @@ const translations = {
       prevLabel: 'Previous page',
       nextLabel: 'Next page',
       backTitle: 'Thank you.',
-      backNote: 'Four notes from teaching grades XI and XII at SMAN 1 Tajurhalang. Come back and turn through them any time.',
-      tiles: [
-        {
-          values: ['Grade XII', 'HTML & CSS', '24 students', 'Lab'],
-          datePlace: ['August 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Photo: Abi Suryo Negoro'
-        },
-        {
-          values: ['Grade XI', 'JavaScript Basics', '28 students', 'Lab'],
-          datePlace: ['September 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Photo: Abi Suryo Negoro'
-        },
-        {
-          values: ['Grade XII', 'Web Programming', '24 students', 'Final Project'],
-          datePlace: ['October 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Photo: Abi Suryo Negoro'
-        },
-        {
-          values: ['Grade XI', 'Data Structures', '28 students', 'Exercise'],
-          datePlace: ['November 2026', 'SMAN 1 Tajurhalang'],
-          byline: 'Photo: Abi Suryo Negoro'
-        }
-      ]
+      backNote: 'Photographs from teaching grades XI and XII at SMAN 1 Tajurhalang. Come back and turn through them any time.',
+      zoomLabel: 'Enlarge photo',
+      photoAlt: 'Teaching documentation photo',
+      lightbox: {
+        close: 'Close photo',
+        zoomIn: 'Zoom in',
+        zoomOut: 'Zoom out'
+      }
     },
     projects: {
       title: 'Project Portfolio',

@@ -15,8 +15,8 @@ import { CodeXml } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 /**
- * Every mark at its own brand colour, so the table reads as the real thing
- * rather than a row of grey glyphs. HTML & CSS share a row and keep both marks.
+ * Every mark at its own brand colour, so the list reads as the real thing
+ * rather than a row of grey glyphs. HTML & CSS share a chip and keep both marks.
  */
 const MARKS = {
   PHP: [{ Icon: SiPhp, color: '#777BB4' }],
@@ -35,6 +35,13 @@ const MARKS = {
   Laragon: [{ Icon: SiLaragon, color: '#4FA8E0' }],
 };
 
+/**
+ * The four kinds, in reading order: what you write, what you build on, where the
+ * data sits, what you build with. Each one is a box of the grid, so the whole
+ * stack is read as four labelled groups instead of eleven table rows of scrolling.
+ */
+const GROUPS = ['language', 'framework', 'database', 'tool'];
+
 export default function Skills() {
   const { t } = useLanguage();
   const { skills } = t;
@@ -47,40 +54,38 @@ export default function Skills() {
           <p className="skills-note">{skills.note}</p>
         </div>
 
-        <table className="skills-table">
-          <caption className="skills-caption">{skills.title}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{skills.columns.tech}</th>
-              <th scope="col">{skills.columns.kind}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {skills.items.map((item) => {
-              const marks = MARKS[item.name] || [{ Icon: CodeXml, color: '#9a9a9a' }];
+        <dl className="skills-grid">
+          {GROUPS.map((kind) => {
+            const items = skills.items.filter((item) => item.kind === kind);
+            if (!items.length) return null;
 
-              return (
-                <tr key={item.name}>
-                  <th scope="row">
-                    <span className="skills-cell">
-                      <span className="skills-logo" aria-hidden="true">
-                        {marks.map((mark) => {
-                          const { Icon, color } = mark;
+            return (
+              <div className="skills-card" key={kind}>
+                <dt className="skills-card-title">{skills.groups[kind]}</dt>
+                <dd className="skills-card-items">
+                  <ul className="skills-list">
+                    {items.map((item) => {
+                      const marks = MARKS[item.name] || [{ Icon: CodeXml, color: '#9a9a9a' }];
 
-                          return <Icon key={color} style={{ color }} />;
-                        })}
-                      </span>
-                      <span className="skills-name">{item.name}</span>
-                    </span>
-                  </th>
-                  <td className="skills-kind" data-kind={item.kind}>
-                    {skills.kinds[item.kind]}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                      return (
+                        <li className="skills-item" key={item.name}>
+                          <span className="skills-item-mark" aria-hidden="true">
+                            {marks.map((mark) => {
+                              const { Icon, color } = mark;
+
+                              return <Icon key={color} style={{ color }} />;
+                            })}
+                          </span>
+                          {item.name}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
       </div>
     </section>
   );

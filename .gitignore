@@ -25,3 +25,8 @@ dist-ssr
 
 # Local design-review artefacts (screenshots, inspection output)
 .taste-skill/
+
+# Full-resolution teaching photographs, kept on disk as the master copies the
+# shipped 2000px versions were made from. 50 MB of originals do not belong in
+# the repository; `public/images/teaching/` carries the re-encoded copies.
+/assets/teaching-originals/
