@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   SiBootstrap,
   SiCodeigniter,
@@ -8,60 +8,45 @@ import {
   SiMysql,
   SiPhp,
   SiReact,
-  SiVite,
+  SiHtml5, SiCss, SiChartdotjs,
 } from 'react-icons/si';
 import { useLanguage } from '../context/LanguageContext';
-import { projectsData } from '../data/projectsData';
+import { screen, pathFor } from '../data/projectsData';
+import ProjectLinks from './ProjectLinks';
 
-// Same treatment as the skills table: each mark in its own brand colour, so the
-// stack reads as the real tools instead of a row of grey glyphs.
 const MARKS = {
-  PHP: { Icon: SiPhp, color: '#777BB4' },
-  Laravel: { Icon: SiLaravel, color: '#FF2D20' },
-  MySQL: { Icon: SiMysql, color: '#4479A1' },
-  'React.js': { Icon: SiReact, color: '#61DAFB' },
-  Vite: { Icon: SiVite, color: '#646CFF' },
-  JavaScript: { Icon: SiJavascript, color: '#F7DF1E' },
-  'CodeIgniter 4': { Icon: SiCodeigniter, color: '#EF4223' },
-  Bootstrap: { Icon: SiBootstrap, color: '#7952B3' },
+  PHP: SiPhp, 'Laravel 13': SiLaravel, MySQL: SiMysql, React: SiReact,
+  JavaScript: SiJavascript, 'CodeIgniter 4': SiCodeigniter, Bootstrap: SiBootstrap,
+  'Bootstrap 5': SiBootstrap, HTML: SiHtml5, CSS: SiCss, 'Chart.js': SiChartdotjs,
 };
 
-/**
- * The projects as a carousel: one system at a time, its real screen on one side
- * and the note that goes with it on the other. A single action per project - the
- * live demo - because a portfolio is a shop window, not a repository.
- */
-export default function Projects() {
+export default function Projects({ en, items }) {
   const { t } = useLanguage();
   const { projects } = t;
   const [index, setIndex] = useState(0);
-  // The start of the touch is a ref, not state: touchstart and touchend land in
-  // the same tick, so a state update would not be visible to the second handler.
-  const touchStart = useRef(0);
-
-  // The copy comes from the locale and the facts from the data file: title and
-  // description follow the chosen language, the demo URL, the screen and the
-  // stack do not change.
-  const items = projects.items.map((item, i) => ({
-    ...projectsData[i],
-    ...item,
-  }));
+  const touchStart = useRef(null);
   const last = items.length - 1;
 
-  // A slide that is not on screen is hidden, and a hidden image is never lazy
-  // loaded by the browser. So the neighbours are warmed a step ahead, and the
-  // next screen is already decoded when the reader asks for it.
-  useEffect(() => {
-    [projectsData[index + 1], projectsData[index - 1]].forEach((project) => {
-      if (project) new Image().src = project.image;
-    });
-  }, [index]);
+  useLayoutEffect(() => {
+    const origin = window.portfolioNavigation?.returning;
+    let saved = origin?.carouselIndex;
+    if (saved == null) {
+      try { saved = Number(sessionStorage.getItem('portfolio-slide')); } catch { return; }
+    }
+    if (Number.isInteger(saved) && saved > 0 && saved <= last) {
+      queueMicrotask(() => setIndex(saved));
+    }
+  }, [last]);
 
   // Clamped rather than wrapping: a carousel that jumps from the fifth project
   // back to the first slides across four screens in one move and reads as a
   // glitch. At either end the arrow says so by going quiet.
   const go = (direction) => {
-    setIndex((current) => Math.min(last, Math.max(0, current + direction)));
+    setIndex((current) => {
+      const next = Math.min(last, Math.max(0, current + direction));
+      try { sessionStorage.setItem('portfolio-slide', String(next)); } catch { /* Storage disabled. */ }
+      return next;
+    });
   };
 
   const onKeyDown = (event) => {
@@ -75,12 +60,15 @@ export default function Projects() {
   };
 
   const onTouchStart = (event) => {
-    touchStart.current = event.changedTouches[0].clientX;
+    touchStart.current = event.changedTouches[0];
   };
 
   const onTouchEnd = (event) => {
-    const delta = event.changedTouches[0].clientX - touchStart.current;
-    if (Math.abs(delta) < 44) return;
+    const start = touchStart.current;
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const delta = end.clientX - start.clientX;
+    if (Math.abs(delta) < 44 || Math.abs(delta) < Math.abs(end.clientY - start.clientY)) return;
     go(delta < 0 ? 1 : -1);
   };
 
@@ -95,50 +83,53 @@ export default function Projects() {
         <div
           className="proj-carousel reveal"
           role="group"
-          aria-roledescription="carousel"
+          tabIndex={0}
+          aria-roledescription={en ? 'carousel' : 'karusel'}
           aria-label={projects.title}
           onKeyDown={onKeyDown}
         >
           <div className="proj-viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            <ul className="proj-track" style={{ '--i': index }}>
+            <ul className="proj-track" style={index ? { '--i': index } : undefined}>
               {items.map((project, i) => {
                 const shown = i === index;
 
                 return (
                   <li
+                    id={'project-slide-' + project.slug}
+                    data-carousel-index={i}
                     className="proj-slide"
-                    key={project.id}
-                    aria-roledescription="slide"
+                    key={project.slug}
+                    aria-roledescription={en ? 'slide' : 'salindia'}
                     aria-label={`${i + 1} ${projects.counterOf} ${items.length}`}
                     aria-hidden={!shown}
                     inert={!shown ? true : undefined}
                   >
                     <figure className="proj-shot">
+                      <a href={pathFor(en, project.slug)} aria-label={(en ? 'Open case study' : 'Buka studi kasus') + ' ' + project.title}>
                       <img
-                        src={project.image}
-                        alt={`${projects.shotAlt} ${project.title}`}
+                        src={screen(project)}
+                        alt={project.alt}
                         width={1280}
                         height={800}
-                        loading={i === 0 ? 'eager' : 'lazy'}
+                        loading={shown && index > 0 ? 'eager' : 'lazy'}
                         draggable="false"
                       />
+                      </a>
                     </figure>
 
                     <div className="proj-copy">
                       <h3 className="proj-name">{project.title}</h3>
-                      <p className="proj-desc">{project.fullDesc}</p>
+                      <p className="proj-desc">{project.summary} {project.work}</p>
 
                       <ul className="proj-stack">
-                        {project.techStack.map((tech) => {
-                          const mark = MARKS[tech];
-                          const Mark = mark?.Icon;
+                        {project.stack.split(', ').map((tech) => {
+                          const Mark = MARKS[tech];
 
                           return (
                             <li className="proj-tech" key={tech}>
                               {Mark && (
                                 <Mark
-                                  className="proj-tech-mark"
-                                  style={{ color: mark.color }}
+                                  className={'proj-tech-mark mark-' + tech.split(/[ .]/)[0]}
                                   aria-hidden="true"
                                 />
                               )}
@@ -148,15 +139,7 @@ export default function Projects() {
                         })}
                       </ul>
 
-                      <a
-                        className="proj-demo"
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {projects.demo}
-                        <ArrowUpRight size={18} aria-hidden="true" />
-                      </a>
+                      <ProjectLinks en={en} project={project}/>
                     </div>
                   </li>
                 );

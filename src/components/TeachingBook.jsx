@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { teachingPhotos } from '../data/teachingPhotos';
-import PhotoLightbox from './PhotoLightbox';
+import BookViewer from './BookViewer';
+import useMediaQuery from '../hooks/useMediaQuery';
 
 // Kept in one place: the CSS transition, the input lock and the close timing all
 // have to agree, otherwise a second click lands mid-flip and the leaves desync.
 const FLIP_MS = 820;
+const CASCADE_MS = 45;
 
 const pad = (value) => String(value).padStart(2, '0');
 
@@ -23,7 +25,7 @@ function PhotoPage({ page, side, active, onZoom, zoomLabel }) {
     <figure className="bk-page bk-photo" data-side={side}>
       <div className="bk-img">
         {active && (
-          <img
+          <img loading="lazy"
             src={page.src}
             alt={page.alt}
             decoding="async"
@@ -92,11 +94,14 @@ export default function TeachingBook() {
   const { teaching } = t;
 
   const sectionRef = useRef(null);
+  const timer = useRef(null);
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  useEffect(() => () => clearTimeout(timer.current), []);
   const lockRef = useRef(false);
   const touchRef = useRef({ x: 0, swiped: false });
   const [spread, setSpread] = useState(0);
   const [closing, setClosing] = useState(null);
-  const [inView, setInView] = useState(false);
+
   const [lightbox, setLightbox] = useState(null);
   const [overPhoto, setOverPhoto] = useState(false);
 
@@ -104,15 +109,14 @@ export default function TeachingBook() {
   // and no date: the book is an album, and the only caption left is the page's
   // position in the count under it.
   const pages = useMemo(() => {
-    const photos = teachingPhotos.map((file, index) => ({
+    const photos = teachingPhotos.map(({ file, scene }, index) => ({
       kind: 'photo',
       src: `/images/teaching/${file}`,
-      number: index + 1,
-      alt: `${teaching.photoAlt} ${index + 1}`,
+      alt: teaching.photoAlt[scene] + ' · ' + teaching.photoLabel + ' ' + (index + 1),
     }));
 
     return [{ kind: 'cover' }, ...photos, { kind: 'back' }];
-  }, [teaching.photoAlt]);
+  }, [teaching]);
 
   const leaves = useMemo(
     () =>
@@ -132,6 +136,9 @@ export default function TeachingBook() {
   // shut from, not to the cover they are falling towards: the photographs are
   // mounted from there until the cascade lands.
   const focus = closing ?? spread;
+  // A closed book only paints the cover. Keep that leaf mounted across the
+  // first flip, then retain all leaves until the closing cascade has finished.
+  const renderedLeaves = open || closing !== null ? leaves : leaves.slice(0, 1);
 
   // Shutting the book: every leaf falls back, the front cover landing last. The
   // spread it shuts from is remembered for as long as the cascade runs - the leaves
@@ -139,18 +146,23 @@ export default function TeachingBook() {
   // mounted until they land or the book blinks to bare paper.
   const shut = useCallback(
     (from) => {
+      sectionRef.current.focus({ preventScroll: true });
       if (lockRef.current || from === 0) return;
 
+      if (reduced) {
+        setSpread(0);
+        return;
+      }
       lockRef.current = true;
       setClosing(from);
       setSpread(0);
 
-      window.setTimeout(() => {
+      timer.current = window.setTimeout(() => {
         setClosing(null);
         lockRef.current = false;
-      }, FLIP_MS + 160);
+      }, FLIP_MS + (from - 1) * CASCADE_MS + 60);
     },
-    [],
+    [reduced],
   );
 
   const step = useCallback(
@@ -163,72 +175,41 @@ export default function TeachingBook() {
         return;
       }
 
-      lockRef.current = true;
-
       let to = spread;
       if (direction > 0) to = Math.min(spread + 1, lastSpread);
       else if (spread > 0) to = spread - 1;
 
+      if (to === spread) return;
+      sectionRef.current.focus({ preventScroll: true });
       setSpread(to);
-      window.setTimeout(() => {
+      if (reduced) return;
+      lockRef.current = true;
+      timer.current = window.setTimeout(() => {
         lockRef.current = false;
       }, FLIP_MS + 60);
     },
-    [lastSpread, shut, spread],
+    [lastSpread, shut, spread, reduced],
   );
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.45 },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  // Arrow keys only while the book is open and on screen, and never while the
-  // visitor is typing somewhere else. With a photograph held up in the viewer the
-  // arrows belong to the viewer, so the book stops listening altogether.
-  useEffect(() => {
-    if (!inView || !open || lightbox) return undefined;
-
-    const onKeyDown = (event) => {
-      const target = event.target;
-      const tag = target instanceof HTMLElement ? target.tagName : '';
-
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
-        return;
-      }
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        step(1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        step(-1);
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        // Same cascade as the last turn: snapping the leaves home unmounts their
-        // photographs in the same frame and the book flashes to bare paper.
-        shut(spread);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [inView, lightbox, open, shut, spread, step]);
+  // Handle only keys inside the book, leaving the carousel and dialog independent.
+  function onKeyDown(event) {
+    if (lightbox) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    } else if (event.key === 'Escape' || event.key === 'Home') {
+      event.preventDefault();
+      shut(spread);
+    }
+  }
 
   const onTouchStart = (event) => {
-    touchRef.current = { x: event.changedTouches[0].clientX, swiped: false };
+    touchRef.current = { x: event.changedTouches[0].clientX, y: event.changedTouches[0].clientY, swiped: false };
   };
 
   const onTouchEnd = (event) => {
     const delta = event.changedTouches[0].clientX - touchRef.current.x;
-    if (Math.abs(delta) < 44) return;
+    if (Math.abs(delta) < 44 || Math.abs(delta) < Math.abs(event.changedTouches[0].clientY - touchRef.current.y)) return;
 
     touchRef.current.swiped = true;
     window.setTimeout(() => {
@@ -298,7 +279,7 @@ export default function TeachingBook() {
       <PhotoPage
         page={page}
         side={side}
-        active={index >= focus - 2 && index <= focus + 1}
+        active={focus > 0 && index >= focus - 2 && index <= focus + 1}
         onZoom={() => setLightbox({ src: page.src, alt: page.alt })}
         zoomLabel={`${teaching.zoomLabel}: ${page.alt}`}
       />
@@ -306,7 +287,8 @@ export default function TeachingBook() {
   };
 
   return (
-    <section id="teaching" className="book-section" ref={sectionRef}>
+    <section id="teaching" className="book-section" ref={sectionRef} tabIndex={0}
+      aria-label={teaching.title} onKeyDown={onKeyDown}>
       <div className="shell">
         <div className="book-head reveal">
           <h2 className="h2">{teaching.title}</h2>
@@ -331,7 +313,7 @@ export default function TeachingBook() {
             >
               <span className="book-stack" aria-hidden="true" />
 
-              {leaves.map((leaf, index) => {
+              {renderedLeaves.map((leaf, index) => {
                 const flipped = index < spread;
                 // Only the two faces actually lying open are read aloud or
                 // reachable by Tab; the rest of the block stays hidden.
@@ -343,10 +325,14 @@ export default function TeachingBook() {
                     className="leaf"
                     key={index}
                     data-flipped={flipped}
-                    style={{
-                      '--i': index,
-                      '--n': leaves.length,
-                      zIndex: flipped ? 40 + index : 40 - index,
+                    ref={node => {
+                      if (!node) return;
+                      node.style.setProperty('--i', index);
+                      node.style.setProperty('--n', leaves.length);
+                      // Stagger only the pages that actually moved, including early exits.
+                      const delay = Math.max(0, closing - index - 1) * CASCADE_MS;
+                      node.style.setProperty('--close-delay', delay + 'ms');
+                      node.style.zIndex = flipped ? 40 + index : 40 - index;
                     }}
                   >
                     <div
@@ -399,7 +385,7 @@ export default function TeachingBook() {
               <ArrowLeft size={16} aria-hidden="true" />
             </button>
 
-            <p className="book-count" aria-live="polite">
+            <p className="book-count" aria-live="polite" aria-atomic="true">
               {open ? `${pad(spread)} / ${pad(lastSpread)}` : `— / ${pad(lastSpread)}`}
             </p>
 
@@ -412,11 +398,12 @@ export default function TeachingBook() {
               <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
+          <p className="book-privacy">{teaching.privacy}</p>
         </div>
       </div>
 
       {lightbox && (
-        <PhotoLightbox
+        <BookViewer
           photo={lightbox}
           labels={teaching.lightbox}
           onClose={() => setLightbox(null)}

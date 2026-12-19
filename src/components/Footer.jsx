@@ -8,7 +8,7 @@ const ADDRESS_ICONS = {
   pin: MapPin,
 };
 
-export default function Footer() {
+export default function Footer({ hideStamp = false }) {
   const { t } = useLanguage();
   const { footer } = t;
 
@@ -24,14 +24,14 @@ export default function Footer() {
           </div>
 
           <div className="footer-contact">
-            <div className="footer-stamp-frame" aria-hidden="true">
+            {!hideStamp && <div className="footer-stamp-frame" aria-hidden="true">
               <img
-                src="/images/teaching/kegiatan-4.jpg"
+                src="/images/teaching/papan.webp"
                 alt={footer.stampAlt}
                 className="footer-stamp"
                 loading="lazy"
               />
-            </div>
+            </div>}
             <div className="footer-address">
               {footer.address.map((item) => {
                 const Icon = ADDRESS_ICONS[item.icon] || Mail;

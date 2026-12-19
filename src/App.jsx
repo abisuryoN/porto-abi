@@ -1,52 +1,63 @@
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education';
-import Skills from './components/Skills';
-import TeachingBook from './components/TeachingBook';
-import Projects from './components/Projects';
-import CTA from './components/CTA';
-import Footer from './components/Footer';
+import { useEffect, useState } from 'react'
+import useReveal from './hooks/useReveal'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import { projects, pathFor } from './data/projectsData'
+import { translations } from './data/translations'
+import { LanguageContext } from './context/LanguageContext'
+import { pageTags } from './data/metadata'
 
-const WAVE = 'M0 52 C 120 18 240 86 360 52 C 480 18 600 86 720 52 C 840 18 960 86 1080 52 C 1200 18 1320 86 1440 52 L1440 90 L0 90 Z';
+export default function App(props) {
+  useReveal()
+  const { slug, Page, initialAnchor } = props
+  const [en, setEn] = useState(props.en)
+  const lang = en ? 'en' : 'id'
+  const items = projects(en)
+  const index = items.findIndex(p => p.slug === slug)
+  const project = items[index]
 
-/**
- * The top edge of the section that follows it: the wave is filled with that
- * section's own ground and pulled up over the section above, so the crests cut
- * into the colour you are leaving instead of hanging off the colour you left.
- * It sits still — a moving edge under a page that is being read is a distraction.
- */
-function SectionWave({ color = '#060606' }) {
-  return (
-    <div className="section-wave" style={{ '--wave-color': color }} aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <path fill="currentColor" d={WAVE} />
-      </svg>
-    </div>
-  );
-}
+  useEffect(() => {
+    // Apply a fresh fragment after hydration. Measuring hero parallax can
+    // interrupt the browser's initial smooth scroll even on a static page.
+    if (!initialAnchor) return
+    let cancelled = false
+    document.fonts.ready.then(() => {
+      if (!cancelled && location.hash.slice(1) === initialAnchor) {
+        document.getElementById(initialAnchor)?.scrollIntoView({ behavior: 'instant' })
+      }
+    })
+    return () => { cancelled = true }
+  }, [initialAnchor])
 
-function App() {
-  return (
+  useEffect(() => {
+    const onBack = () => setEn(location.pathname.startsWith('/en/'))
+    window.addEventListener('popstate', onBack)
+    return () => window.removeEventListener('popstate', onBack)
+  }, [])
+
+  useEffect(() => {
+    // Prerendered URLs and in-page language changes use the same head markup.
+    if (document.documentElement.lang === lang && document.querySelector('link[rel="canonical"]')) return
+    document.documentElement.lang = lang
+    const head = document.createElement('template')
+    head.innerHTML = pageTags(en, project).join('')
+    document.head.querySelectorAll('title, [data-page-meta]').forEach(node => node.remove())
+    document.head.append(head.content)
+  }, [en, lang, project])
+
+  function toggleLanguage() {
+    history.pushState(history.state, '', pathFor(!en, slug) + location.search + location.hash)
+    setEn(!en)
+  }
+
+  return <LanguageContext.Provider value={{ en, lang, t: translations[lang], toggleLanguage }}>
     <div className="page">
-      <Navbar />
-      <main>
-        <Hero />
-        <SectionWave color="#060606" />
-        <About />
-        <Education />
-        <Skills />
-        <SectionWave color="#141414" />
-        <TeachingBook />
-        <SectionWave color="#060606" />
-        <Projects />
-        <SectionWave color="#141414" />
-        <CTA />
-        <SectionWave color="#060606" />
+      <a className="skip" href="#main">{en ? 'Skip to content' : 'Langsung ke konten'}</a>
+      <Navbar slug={slug}/>
+      <main id="main" tabIndex={-1}>
+        <Page en={en} items={items} project={project} next={items[(index+1) % items.length]} prev={items[(index-1+items.length) % items.length]}/>
       </main>
-      <Footer />
+      <Footer hideStamp={Boolean(slug)}/>
     </div>
-  );
+  </LanguageContext.Provider>
 }
-
-export default App;

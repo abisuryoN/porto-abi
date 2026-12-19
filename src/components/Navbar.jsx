@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, FolderGit2, Home, Languages, Mail, UserRound } from 'lucide-react';
-import avatar from '../assets/avatar.webp';
+import { pathFor } from '../data/projectsData';
 import { useLanguage } from '../context/LanguageContext';
 
 // Past this much scroll the bar folds down to the portrait. It opens again on
@@ -22,40 +22,36 @@ const DOCK = [
   { key: 'contact', href: '#cta', Icon: Mail },
 ];
 
-export default function Navbar() {
-  const { t, toggleLanguage } = useLanguage();
+export default function Navbar({ slug }) {
+  const { t, en, toggleLanguage } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
-  const [activeHref, setActiveHref] = useState(t.nav.links[0].href);
-  const [dockHref, setDockHref] = useState(DOCK[0].href);
-
+  const [active, setActive] = useState(slug ? '#projects' : '#home');
+  const [expanded, setExpanded] = useState(false);
+  const moreRef = useRef(null);
+  const prefix = slug ? pathFor(en) : '';
+  const secondary = [
+    ['#experience', en ? 'Experience' : 'Pengalaman'],
+    ['#skills', t.nav.skills],
+    ['#teaching', t.nav.teaching],
+    ['#education', t.nav.education],
+    ['#cta', t.nav.contact],
+  ];
+  const section = ['#experience', '#skills', '#education'].includes(active) ? '#about' : active;
+  const primary = ['#teaching', '#cta'].includes(section) ? '#about' : section;
   const headerRef = useRef(null);
   const revealRef = useRef(null);
 
-  // One read of the page per frame answers every question a bar asks: has the
-  // page moved far enough to fold, which link names the part being read, and
-  // which mark is lit at the foot of the screen. The reading line sits a third
-  // of the way down the viewport, so a section becomes current once its top has
-  // crossed it — the bar names the region under the eye, not the one still half
-  // above it. Sections with no item of their own (education, skills) leave the
-  // item before them lit.
+  // The display order of the links and the order of the sections can differ.
   useEffect(() => {
-    const links = t.nav.links;
+    const sections = [...document.querySelectorAll('main > section[id]')];
     let frame = 0;
-
     const read = () => {
       frame = 0;
       setScrolled(window.scrollY > FOLD_AT);
-
-      const line = window.scrollY + window.innerHeight * 0.32;
-      const nearest = (list) =>
-        list.reduce((current, { href }) => {
-          const section = document.querySelector(href);
-          if (!section) return current;
-          return section.getBoundingClientRect().top + window.scrollY <= line ? href : current;
-        }, list[0].href);
-
-      setActiveHref(nearest(links));
-      setDockHref(nearest(DOCK));
+      if (slug) return;
+      const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * 0.32).at(-1);
+      const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(bottom ? '#cta' : '#' + (current?.id ?? 'home'));
     };
 
     const onScroll = () => {
@@ -70,7 +66,7 @@ export default function Navbar() {
       window.removeEventListener('resize', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [t.nav.links]);
+  }, [slug]);
 
   // The fold closes the links and the actions to nothing, leaving the portrait
   // alone on the bar. Their width is measured instead of guessed: a guessed cap
@@ -90,36 +86,55 @@ export default function Navbar() {
     const observer = new ResizeObserver(measure);
     observer.observe(reveal);
     return () => observer.disconnect();
-  }, []);
+  }, [en]);
 
   return (
     <>
       <header
         ref={headerRef}
+        onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+        }}
+        onKeyDown={event => {
+          if (event.key === 'Escape' && expanded) {
+            setExpanded(false);
+            moreRef.current.focus();
+          }
+        }}
         className="navbar"
         role="banner"
         data-folded={scrolled ? 'true' : 'false'}
       >
         <div className="shell navbar-inner">
           <div className="navbar-wrap">
-            <a href="#home" className="navbar-avatar-link" aria-label={t.nav.avatarLabel}>
+            <button type="button" className="navbar-avatar-link" ref={moreRef}
+              aria-expanded={expanded} aria-controls="more-links"
+              aria-label={en ? 'More sections' : 'Bagian lainnya'}
+              onClick={() => setExpanded(!expanded)}>
               <img
                 className="navbar-avatar"
-                src={avatar}
+                src="/images/avatar.webp"
                 alt=""
                 aria-hidden="true"
                 width="34"
                 height="34"
               />
-            </a>
+            </button>
+            <nav id="more-links" hidden={!expanded} aria-label={en ? 'More sections' : 'Bagian lainnya'}>
+              {secondary.map(([href, label]) => (
+                <a key={href} href={prefix + href} onClick={() => setExpanded(false)}
+                   aria-current={active === href ? 'location' : undefined}>{label}</a>
+              ))}
+            </nav>
             <div className="navbar-reveal" ref={revealRef}>
-              <nav className="navbar-links" aria-label="Main">
+              <nav className="navbar-links" aria-label={en ? 'Main' : 'Utama'}>
                 {t.nav.links.map((link) => (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={prefix + link.href}
+                    onClick={() => setExpanded(false)}
                     className="navbar-link"
-                    aria-current={activeHref === link.href ? 'location' : undefined}
+                    aria-current={primary === link.href ? 'location' : undefined}
                   >
                     {link.label}
                   </a>
@@ -130,7 +145,7 @@ export default function Navbar() {
                   type="button"
                   className="lang-btn"
                   onClick={toggleLanguage}
-                  aria-label="Switch language / Ganti bahasa"
+                  aria-label={en ? 'EN · Switch to Indonesian' : 'ID · Beralih ke bahasa Inggris'}
                 >
                   {t.nav.langButton}
                 </button>
@@ -151,9 +166,9 @@ export default function Navbar() {
           return (
             <a
               key={href}
-              href={href}
+              href={prefix + href}
               className="dock-item"
-              aria-current={dockHref === href ? 'location' : undefined}
+              aria-current={section === href ? 'location' : undefined}
             >
               <Icon aria-hidden="true" />
               <span>{t.nav[key]}</span>
@@ -168,7 +183,7 @@ export default function Navbar() {
           type="button"
           className="dock-item dock-lang"
           onClick={toggleLanguage}
-          aria-label="Switch language / Ganti bahasa"
+          aria-label={en ? 'EN · Switch to Indonesian' : 'ID · Beralih ke bahasa Inggris'}
         >
           <Languages aria-hidden="true" />
           <span>{t.nav.langButton}</span>

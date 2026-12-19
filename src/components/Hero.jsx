@@ -10,7 +10,7 @@ import {
   SiPhp,
   SiReact,
 } from 'react-icons/si';
-import cutout from '../assets/profile-cutout.png';
+import useMediaQuery from '../hooks/useMediaQuery';
 import SocialLinks from './SocialLinks';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -30,18 +30,12 @@ const EASE = 0.09;
 // Tech marks printed around the portrait in their own brand colours, each at its
 // own depth so the layer drifts at a slightly different speed than the photo.
 // Placed in the paper either side of the figure, never over the face.
-const MARKS = [
-  { Icon: SiPhp, top: '15%', left: '9%', size: 40, color: '#777BB4' },
-  { Icon: SiCodeigniter, top: '47%', left: '6%', size: 30, color: '#EF4223' },
-  { Icon: SiReact, top: '76%', left: '13%', size: 28, color: '#149ECA' },
-  { Icon: SiJavascript, top: '12%', left: '91%', size: 30, color: '#E8C81A' },
-  { Icon: SiLaravel, top: '41%', left: '93%', size: 34, color: '#FF2D20' },
-  { Icon: SiMysql, top: '70%', left: '89%', size: 32, color: '#4479A1' },
-];
+const MARKS = [SiPhp, SiCodeigniter, SiReact, SiJavascript, SiLaravel, SiMysql];
 
 export default function Hero() {
   const { t } = useLanguage();
   const hero = t.hero;
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   const heroRef = useRef(null);
   const stageRef = useRef(null);
@@ -52,7 +46,7 @@ export default function Hero() {
     const stage = stageRef.current;
     const tilt = tiltRef.current;
     if (!stage || !tilt) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (reduced) return undefined;
 
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
@@ -91,6 +85,7 @@ export default function Hero() {
     };
 
     const onPointerMove = (event) => {
+      if (document.documentElement.hasAttribute('data-intro')) return;
       const rect = stage.getBoundingClientRect();
       const px = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1) - 0.5;
       const py = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 1) - 0.5;
@@ -112,8 +107,10 @@ export default function Hero() {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', onPointerLeave);
       if (frame) cancelAnimationFrame(frame);
+      tilt.style.transform = '';
+      stage.querySelector('.hero-marks').style.translate = '';
     };
-  }, []);
+  }, [reduced]);
 
   // Depth on the way out. The sheet, the portrait and the marks leave the screen
   // at three different speeds, so scrolling the hero away reads as looking down
@@ -127,7 +124,7 @@ export default function Hero() {
   useEffect(() => {
     const section = heroRef.current;
     if (!section) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (reduced) return undefined;
 
     const mm = gsap.matchMedia();
     const trigger = { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.45 };
@@ -144,25 +141,17 @@ export default function Hero() {
     mm.add('(max-width: 860px)', () => layers({ card: -34, stage: -16, marks: -6 }));
 
     return () => mm.revert();
-  }, []);
+  }, [reduced]);
 
   return (
     <section id="home" className="hero" aria-label={hero.title} ref={heroRef}>
       <div className="shell hero-split">
         <div className="hero-card">
+          <div className="hero-main">
           <div className="hero-copy">
             <h1 className="hero-h1">{hero.title}</h1>
             <p className="hero-role">{hero.role}</p>
             <p className="hero-sentence">{hero.sentence}</p>
-          </div>
-
-          <div className="hero-notes">
-            {hero.facts.map((fact) => (
-              <p className="hero-note" key={fact.label}>
-                <span className="hero-note-label">{fact.label}</span>
-                <span>{fact.value}</span>
-              </p>
-            ))}
           </div>
 
           <p className="hero-stack">
@@ -181,6 +170,7 @@ export default function Hero() {
               {hero.ctaSecondary}
             </a>
           </div>
+          </div>
 
           <div className="hero-foot">
             <span className="hero-place">{hero.place}</span>
@@ -190,22 +180,9 @@ export default function Hero() {
 
         <div className="hero-stage" ref={stageRef}>
           <div className="hero-marks" ref={marksRef} aria-hidden="true">
-            {MARKS.map((mark) => {
-              // Destructured in the body, not the parameter list: the lint config
-              // only exempts uppercase *variables*, and a JSX-only component reads
-              // as unused to no-unused-vars.
-              const { Icon, top, left, size, color } = mark;
-
-              return (
-                <span
-                  key={top + left}
-                  className="hero-mark"
-                  style={{ top, left, color, '--mark-size': size + 'px' }}
-                >
-                  <Icon />
-                </span>
-              );
-            })}
+            {MARKS.map((Icon, i) => (
+              <span key={i} className="hero-mark"><Icon /></span>
+            ))}
           </div>
 
           <span className="hero-floor" aria-hidden="true" />
@@ -213,14 +190,14 @@ export default function Hero() {
           <div className="hero-tilt" ref={tiltRef}>
             <img
               className="hero-cutout"
-              src={cutout}
+              src="/images/abi.webp" width="388" height="986" fetchPriority="high"
               alt={hero.alt}
               loading="eager"
               decoding="async"
             />
           </div>
 
-          <p className="hero-caption">{hero.caption}</p>
+          <p className="hero-caption" lang="en">{hero.caption}</p>
         </div>
       </div>
     </section>

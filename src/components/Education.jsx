@@ -1,3 +1,4 @@
+import useMediaQuery from '../hooks/useMediaQuery';
 import { useEffect, useRef, useState } from 'react';
 import { Plane } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -11,6 +12,7 @@ export default function Education() {
   const { t } = useLanguage();
   const { education } = t;
   const timelineRef = useRef(null);
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [passed, setPassed] = useState(0);
 
   useEffect(() => {
@@ -18,7 +20,6 @@ export default function Education() {
     if (!timeline) return undefined;
 
     const dots = Array.from(timeline.querySelectorAll('[data-rail-dot]'));
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // The rail is drawn between the first and the last milestone, so the plane
     // lands exactly on a dot at 0 and at 1 whatever the copy's height turns out
@@ -40,7 +41,7 @@ export default function Education() {
     measure();
 
     // Reduced motion: park the plane on the last milestone, no scroll listener.
-    if (reduced.matches) {
+    if (reduced) {
       timeline.style.setProperty('--rail-progress', '1');
       setPassed(dots.length);
       return undefined;
@@ -100,7 +101,7 @@ export default function Education() {
       window.removeEventListener('resize', onResize);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [reduced, education]);
 
   return (
     <section id="education" className="edu-section">

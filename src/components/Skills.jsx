@@ -1,5 +1,6 @@
 import {
   SiCodeigniter,
+  SiComposer,
   SiCss,
   SiGit,
   SiGithub,
@@ -10,7 +11,9 @@ import {
   SiMysql,
   SiPhp,
   SiReact,
+  SiVite,
 } from 'react-icons/si';
+import { FaJava } from 'react-icons/fa';
 import { CodeXml } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -19,20 +22,23 @@ import { useLanguage } from '../context/LanguageContext';
  * rather than a row of grey glyphs. HTML & CSS share a chip and keep both marks.
  */
 const MARKS = {
-  PHP: [{ Icon: SiPhp, color: '#777BB4' }],
-  JavaScript: [{ Icon: SiJavascript, color: '#F7DF1E' }],
+  PHP: [{ Icon: SiPhp, className: 'mark-SiPhp' }],
+  Java: [{ Icon: FaJava, className: 'mark-FaJava' }],
+  JavaScript: [{ Icon: SiJavascript, className: 'mark-SiJavascript' }],
   'HTML & CSS': [
-    { Icon: SiHtml5, color: '#E34F26' },
-    { Icon: SiCss, color: '#1572B6' },
+    { Icon: SiHtml5, className: 'mark-SiHtml5' },
+    { Icon: SiCss, className: 'mark-SiCss' },
   ],
-  Laravel: [{ Icon: SiLaravel, color: '#FF2D20' }],
-  'CodeIgniter 4': [{ Icon: SiCodeigniter, color: '#EF4223' }],
-  'React.js': [{ Icon: SiReact, color: '#61DAFB' }],
-  MySQL: [{ Icon: SiMysql, color: '#4479A1' }],
-  Git: [{ Icon: SiGit, color: '#F05032' }],
-  GitHub: [{ Icon: SiGithub, color: '#ffffff' }],
-  'VS Code': [{ Icon: CodeXml, color: '#3FA9F5' }],
-  Laragon: [{ Icon: SiLaragon, color: '#4FA8E0' }],
+  Laravel: [{ Icon: SiLaravel, className: 'mark-SiLaravel' }],
+  'CodeIgniter 4': [{ Icon: SiCodeigniter, className: 'mark-SiCodeigniter' }],
+  'React.js': [{ Icon: SiReact, className: 'mark-SiReact' }],
+  MySQL: [{ Icon: SiMysql, className: 'mark-SiMysql' }],
+  Git: [{ Icon: SiGit, className: 'mark-SiGit' }],
+  GitHub: [{ Icon: SiGithub, className: 'mark-SiGithub' }],
+  Vite: [{ Icon: SiVite, className: 'mark-SiVite' }],
+  Composer: [{ Icon: SiComposer, className: 'mark-SiComposer' }],
+  'VS Code': [{ Icon: CodeXml, className: 'mark-CodeXml' }],
+  Laragon: [{ Icon: SiLaragon, className: 'mark-SiLaragon' }],
 };
 
 /**
@@ -42,7 +48,7 @@ const MARKS = {
  */
 const GROUPS = ['language', 'framework', 'database', 'tool'];
 
-export default function Skills() {
+export default function Skills({ children }) {
   const { t } = useLanguage();
   const { skills } = t;
 
@@ -65,15 +71,15 @@ export default function Skills() {
                 <dd className="skills-card-items">
                   <ul className="skills-list">
                     {items.map((item) => {
-                      const marks = MARKS[item.name] || [{ Icon: CodeXml, color: '#9a9a9a' }];
+                      const marks = MARKS[item.name] || [{ Icon: CodeXml, className: 'mark-CodeXml' }];
 
                       return (
                         <li className="skills-item" key={item.name}>
                           <span className="skills-item-mark" aria-hidden="true">
                             {marks.map((mark) => {
-                              const { Icon, color } = mark;
+                              const { Icon, className } = mark;
 
-                              return <Icon key={color} style={{ color }} />;
+                              return <Icon key={className} className={className} />;
                             })}
                           </span>
                           {item.name}
@@ -86,6 +92,7 @@ export default function Skills() {
             );
           })}
         </dl>
+        {children}
       </div>
     </section>
   );

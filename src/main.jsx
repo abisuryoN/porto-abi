@@ -1,55 +1,38 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App.jsx';
-import { LanguageProvider } from './context/LanguageContext';
+import { flushSync } from 'react-dom'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import App from './App'
+import { resolvePage } from '#pages'
+import Intro from './components/intro/Intro'
+import { projects } from './data/projectsData'
+import './index.css'
+import './case.css'
 
-const root = createRoot(document.getElementById('root'));
-
-root.render(
-  <StrictMode>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
-  </StrictMode>,
-);
-
-// Each .reveal block rises into place the first time it enters the viewport, so
-// sections assemble as they are reached instead of all fading in at once.
-// React commits its DOM after this module runs, so new .reveal nodes are picked
-// up by a MutationObserver rather than a single querySelectorAll pass.
-const observer =
-  'IntersectionObserver' in window
-    ? new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.setAttribute('data-reveal-loaded', 'true');
-            observer.unobserve(entry.target);
-          });
-        },
-        { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
-      )
-    : null;
-
-const watch = () => {
-  document.querySelectorAll('.reveal:not([data-reveal-loaded])').forEach((el) => {
-    if (el.dataset.revealWatched === 'true') return;
-    el.dataset.revealWatched = 'true';
-
-    if (observer) {
-      observer.observe(el);
-    } else {
-      el.setAttribute('data-reveal-loaded', 'true');
-    }
-  });
-};
-
-watch();
-
-if ('MutationObserver' in window) {
-  new MutationObserver(watch).observe(document.getElementById('root'), {
-    childList: true,
-    subtree: true,
-  });
+async function start() {
+  const path = location.pathname.split('/').filter(Boolean)
+  const en = path[0] === 'en'
+  const project = projects(en).find(p => p.slug === path.at(-1))
+  if (!project && document.documentElement.dataset.intro === 'pending') {
+    // The dialog and Canvas fallback are available independently of Three.js.
+    document.documentElement.dataset.intro = 'mounting'
+    const host = document.body.appendChild(document.createElement('div'))
+    const overlay = createRoot(host)
+    overlay.render(<Intro en={en} onDone={() => {
+      overlay.unmount()
+      host.remove()
+    }}/>)
+  }
+  const page = resolvePage(project)
+  const Page = page instanceof Promise ? await page : page
+  const root = document.getElementById('root')
+  const prerendered = root.hasChildNodes()
+  const navigation = performance.getEntriesByType('navigation')[0]
+  const initialAnchor = navigation?.type === 'navigate' && !window.portfolioNavigation?.returning ? location.hash.slice(1) : ''
+  const app = <App en={en} slug={project?.slug} Page={Page} initialAnchor={initialAnchor}/>
+  if (prerendered) {
+    hydrateRoot(root, app)
+  } else {
+    flushSync(() => createRoot(root).render(app))
+  }
 }
+
+start()

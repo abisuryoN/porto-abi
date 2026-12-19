@@ -1,0 +1,19 @@
+/* Load before navigation-coordinator.js, including on a cold case-study visit. */
+html[data-intro] { background: var(--paper, #f0efeb); }
+@view-transition { navigation: auto; }
+::view-transition-group(portfolio-title) {
+  animation-duration: .42s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+/* Different headings share the same path. Fade them in sequence so their
+   glyphs never paint over each other. */
+::view-transition-old(portfolio-title) {
+  mix-blend-mode: normal;
+  animation: title-out .18s ease-in both;
+}
+::view-transition-new(portfolio-title) {
+  mix-blend-mode: normal;
+  animation: title-in .24s .18s ease-out both;
+}
+@keyframes title-out { to { opacity: 0; } }
+@keyframes title-in { from { opacity: 0; } }

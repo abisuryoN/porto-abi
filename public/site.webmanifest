@@ -1,14 +1,14 @@
 {
-  "name": "Abi Suryo Negoro — Backend Developer & Web Developer",
+  "name": "Abi Suryo Negoro — Junior Backend Developer",
   "short_name": "Abi Suryo Negoro",
-  "description": "Website resmi dan portfolio Abi Suryo Negoro, Backend Developer & Web Developer asal Bogor.",
+  "description": "Website resmi dan portfolio Abi Suryo Negoro, Junior Backend Developer asal Bogor.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#060606",
-  "theme_color": "#060606",
+  "background_color": "#f0efeb",
+  "theme_color": "#f0efeb",
   "icons": [
     {
       "src": "/icons/icon-192.png",

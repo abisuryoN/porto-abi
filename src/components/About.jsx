@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import profile from '../assets/profile.png';
+
 import { useLanguage } from '../context/LanguageContext';
 import useMediaQuery from '../hooks/useMediaQuery';
 
@@ -22,7 +22,7 @@ const TURN_MS = 820;
  * set it into pages, so the letter is broken by a typesetter rather than by a
  * count — and a turn can carry real paper instead of sliding a strip of it.
  */
-function LetterFlow({ about, column }) {
+function LetterFlow({ about, column, linkPage }) {
   return (
     <div className="mb-flow" style={{ '--mb-col': column }}>
       <header className="mb-head">
@@ -37,12 +37,13 @@ function LetterFlow({ about, column }) {
       <div className="mb-aside">
         <div className="mb-tear">
           <span>{about.tearNote}</span>
-          <a href={about.downloadCvHref} download>{about.downloadCvLabel}</a>
+          <a href={about.downloadCvHref} download tabIndex={column === linkPage ? 0 : -1}
+             aria-hidden={column !== linkPage}>{about.downloadCvLabel}</a>
         </div>
       </div>
 
       <div className="mb-sign">
-        <img src={profile} alt={about.portraitAlt} loading="lazy" />
+        <img src="/images/profile.png" alt={about.portraitAlt} loading="lazy" />
         <div>
           <div className="mb-sign-name">{about.signature}</div>
           <div className="mb-sign-role">{about.signRole}</div>
@@ -125,7 +126,7 @@ function LetterSpread({ about }) {
             has to close the whole letter rather than break it in two. */}
         <div className="letter-sign-block">
           <div className="letter-portrait">
-            <img src={profile} alt={about.portraitAlt} loading="lazy" />
+            <img src="/images/profile.png" alt={about.portraitAlt} loading="lazy" />
           </div>
           <div className="letter-sign">
             <div className="letter-sign-name">{about.signature}</div>
@@ -154,6 +155,7 @@ function PhoneLetter({ about }) {
   const viewportRef = useRef(null);
   const lockRef = useRef(false);
   const touchRef = useRef(0);
+  const [linkPage, setLinkPage] = useState(0);
   const [columns, setColumns] = useState(0);
   const [index, setIndex] = useState(0);
 
@@ -166,6 +168,7 @@ function PhoneLetter({ about }) {
     if (!viewport) return undefined;
 
     const measure = () => {
+      if (!viewport.isConnected) return;
       const width = viewport.clientWidth;
       if (!width) return;
 
@@ -182,6 +185,10 @@ function PhoneLetter({ about }) {
         ? last.getBoundingClientRect().right - flow.getBoundingClientRect().left
         : page;
 
+      // Each face clips a copy of the whole letter. Only the page actually
+      // displaying the download link should include it in the tab order.
+      const link = flow.querySelector('.mb-tear a');
+      setLinkPage(Math.floor((link.getBoundingClientRect().left - flow.getBoundingClientRect().left) / page));
       setColumns(Math.max(1, Math.ceil(used / page - 0.02)));
     };
 
@@ -225,8 +232,9 @@ function PhoneLetter({ about }) {
     const to = Math.min(Math.max(view + direction, 0), spreads - 1);
     if (to === view) return;
 
-    lockRef.current = true;
     setIndex(to);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lockRef.current = true;
     window.setTimeout(() => {
       lockRef.current = false;
     }, TURN_MS + 60);
@@ -244,7 +252,13 @@ function PhoneLetter({ about }) {
 
   return (
     <div className="mb-wrap reveal">
-      <article className="mb-book">
+      <article className="mb-book" tabIndex={0} aria-label={about.title}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            step(event.key === 'ArrowRight' ? 1 : -1);
+          }
+        }}>
         <div
           className="mb-viewport"
           ref={viewportRef}
@@ -259,7 +273,7 @@ function PhoneLetter({ about }) {
               aria-hidden={view !== 0}
               inert={view !== 0 ? true : undefined}
             >
-              <LetterFlow about={about} column={0} />
+              <LetterFlow about={about} linkPage={linkPage} column={0} />
             </div>
 
             {leaves.map((leaf, j) => {
@@ -289,7 +303,7 @@ function PhoneLetter({ about }) {
                     inert={!frontShown ? true : undefined}
                   >
                     {carried && leaf.front < columns && (
-                      <LetterFlow about={about} column={leaf.front} />
+                      <LetterFlow about={about} linkPage={linkPage} column={leaf.front} />
                     )}
                   </div>
 
@@ -299,7 +313,7 @@ function PhoneLetter({ about }) {
                     inert={!backShown ? true : undefined}
                   >
                     {carried && leaf.back < columns && (
-                      <LetterFlow about={about} column={leaf.back} />
+                      <LetterFlow about={about} linkPage={linkPage} column={leaf.back} />
                     )}
                   </div>
                 </div>
