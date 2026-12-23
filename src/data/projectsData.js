@@ -3,12 +3,12 @@ export const role = 'Junior Backend Developer'
 export const cv = '/images/cv/CV%20ABI%20SURYO%20NEGORO.pdf?v=20261219'
 export const github = 'https://github.com/abisuryoN'
 export const email = 'suryonegoro2006@gmail.com'
-export const socials = [
-  { label: 'GitHub', icon: 'github', href: github },
-  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' },
-  { label: 'Email', icon: 'email', href: 'mailto:' + email },
-  { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
-]
+export const socials = {
+  github: { label: 'GitHub', icon: 'github', href: github },
+  linkedin: { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abisuryonegoro/' },
+  email: { label: 'Email', icon: 'email', href: 'mailto:' + email },
+  whatsapp: { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
+}
 
 export function projects(en) {
   const restricted = en ? 'Online · Sign-in required' : 'Daring · Akses terbatas'
@@ -63,8 +63,8 @@ export function projects(en) {
       repo: github + '/umkmprd2', stack: 'Laravel, PHP, MySQL, Blade, Vite',
       summary: en ? 'A Laravel application for managing instructor profiles, competencies, mentor classes and learning sessions.'
         : 'Aplikasi Laravel untuk mengelola profil instruktur, kompetensi, kelas mentor, dan kegiatan belajar.',
-      work: en ? 'I developed the instructor workspace, database migrations and seeders, and deployed it to an Ubuntu VPS with Nginx and PHP-FPM.'
-        : 'Saya mengembangkan ruang instruktur, migrasi dan seeder database, lalu melakukan deployment ke VPS Ubuntu dengan Nginx dan PHP-FPM.',
+      work: en ? 'I wrote CRUD functions in Laravel and MySQL migrations and seeders. I also tested features, traced bugs and helped the team deploy the app.'
+        : 'Saya menulis fungsi CRUD di Laravel serta migration dan seeder MySQL. Saya juga menguji fitur, melacak bug, dan membantu tim saat deployment.',
       alt: en ? 'Illustrative instructor home screen recreated from the Blade interface with demo data' : 'Pratinjau ilustratif beranda instruktur dari antarmuka Blade dengan data demo',
     },
     {

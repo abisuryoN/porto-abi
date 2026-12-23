@@ -1,4 +1,5 @@
 import { name, role, pathFor, socials, screen } from './projectsData.js'
+import { certifications } from './certifications.js'
 
 export const base = 'https://www.abisuryo.web.id'
 const escape = str => str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
@@ -8,13 +9,19 @@ export function pageTags(en, p) {
   const url = base + pathFor(en, p?.slug)
   const title = p ? p.title + ' | ' + name : name + ' — ' + role
   const desc = p?.summary || (en
-    ? `Abi Suryo Negoro, ${role} in Bogor. Explore Laravel, MySQL and React projects, technical case studies and teaching experience.`
-    : `Abi Suryo Negoro, ${role} di Bogor. Telusuri proyek Laravel, MySQL, dan React, studi kasus teknis, serta pengalaman mengajar.`)
+    ? `Abi Suryo Negoro, ${role} in Bogor. Explore PHP, Laravel and MySQL projects, internships, teaching experience and certifications.`
+    : `Abi Suryo Negoro, ${role} di Bogor. Telusuri proyek PHP, Laravel, dan MySQL, pengalaman magang dan mengajar, serta sertifikasi.`)
   const image = base + (p ? screen(p) : '/images/og-image.jpg?v=20261219')
   const person = {
     '@type':'Person', '@id':base+'/#person', name, jobTitle:role, url:base+'/',
-    image:base+'/images/profile.png', sameAs:socials.slice(0,2).map(s=>s.href),
-    knowsAbout:['PHP','Laravel','CodeIgniter','React','MySQL','JavaScript'],
+    image:base+'/images/profile.png', sameAs:[socials.github.href, socials.linkedin.href],
+    knowsAbout:['PHP','Laravel','CodeIgniter','React','MySQL','JavaScript','Backend Development','CRUD Operations','Database Management','Role-Based Access Control (RBAC)','Functional Testing','Debugging'],
+    hasCredential:p ? undefined : certifications.map(cert => ({
+      '@type':'EducationalOccupationalCredential',
+      name:cert.title, identifier:cert.number, datePublished:cert.issued,
+      publisher:{'@type':'Organization', name:cert.issuer},
+      ...((cert.pdf || cert.originalImage) && { url:base+(cert.pdf || cert.originalImage) }),
+    })),
     affiliation:{'@type':'CollegeOrUniversity',name:'Universitas Indraprasta PGRI'},
   }
   const data = {

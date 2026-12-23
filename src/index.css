@@ -1,4 +1,5 @@
 @import './components/Experience.css';
+@import './components/Certifications.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -490,13 +491,25 @@ html[data-intro] .hero :is(.hero-copy, .hero-stack, .hero-actions, .hero-foot, .
    page over the spine exactly as the documentation book does: the paper lifts,
    swings, and lands on the left, uncovering the next leaf. Nothing slides. */
 @media (max-width: 860px) {
-  .letter-section { padding: 56px 0; }
+  .letter-section {
+    --letter-height: clamp(330px, 54svh, 440px);
+    --letter-padding: clamp(10px, 3vw, 16px);
+    padding: 56px 0;
+  }
+  /* Reserve the phone book and its controls before hydration so that a
+     direct link to a later section stays in place when the binding changes. */
+  @media (scripting: enabled) {
+    .letter-sheet {
+      height: calc(var(--letter-height) + 2 * var(--letter-padding) + 18px + 40px);
+      overflow: auto;
+    }
+  }
 
   .mb-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
   .mb-book {
     position: relative; width: 100%;
-    padding: clamp(10px, 3vw, 16px);
+    padding: var(--letter-padding);
     background: var(--paper); color: var(--paper-ink);
     box-shadow: 6px 6px 0 -1px #d9d5cc, 0 30px 50px -40px rgba(0, 0, 0, 0.8);
   }
@@ -505,7 +518,7 @@ html[data-intro] .hero :is(.hero-copy, .hero-stack, .hero-actions, .hero-foot, .
      out past the edge of the book. */
   .mb-viewport {
     position: relative; overflow: hidden;
-    height: clamp(330px, 54svh, 440px);
+    height: var(--letter-height);
     perspective: 1800px;
     perspective-origin: 50% 44%;
     touch-action: pan-y;
@@ -644,7 +657,7 @@ html[data-intro] .hero :is(.hero-copy, .hero-stack, .hero-actions, .hero-foot, .
 /* On a tablet the sheet is wide enough for a taller page, and a page that is not
    three times as wide as it is tall stops reading like a book. */
 @media (min-width: 641px) and (max-width: 860px) {
-  .mb-viewport { height: clamp(420px, 60svh, 540px); }
+  .letter-section { --letter-height: clamp(420px, 60svh, 540px); }
 }
 
 /* A 320px screen leaves 108px of text per page: the margin gives way first, then
@@ -731,8 +744,6 @@ html[data-intro] .hero :is(.hero-copy, .hero-stack, .hero-actions, .hero-foot, .
    for a list short enough to take in at once. Now each kind is its own box on a
    2x2 grid - a label and its marks - so the section is scanned by group instead of
    read line by line. */
-/* The gap down to the book is deliberately wider than the one above it: the
-   chapter changes here, and the extra air is what marks the turn. */
 .skills-section { padding: 0 0 clamp(64px, 9vw, 136px); }
 .skills-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -1629,4 +1640,27 @@ dialog.lb::backdrop { background: #080808; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .with-reveal .reveal { opacity: 1; transform: none; }
   .hero-card, .hero-stage, .hero-marks, .hero-tilt { transform: none !important; translate: none !important; }
+}
+
+@media (max-width: 860px) {
+  .expertise .skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .expertise .skills li {
+    margin: 0;
+    padding: clamp(10px, 3vw, 16px);
+    gap: 8px;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    background: var(--field);
+    border-radius: var(--radius);
+    font-size: var(--step-small);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .expertise .skills strong { font-size: var(--step-small); }
+  .expertise .text-link { justify-self: start; }
+  .expertise .text-link svg { flex-shrink: 0; }
 }

@@ -21,8 +21,8 @@ export function cases(en) {
       tests: en ? 'The repository includes feature tests for the attendance gate, role dashboards and academic calendar. The full suite was not rerun for this case study.'
         : 'Repositori memuat uji fitur gerbang, dasbor per peran, dan kalender akademik. Seluruh rangkaian tes belum dijalankan ulang untuk studi ini.',
       deployment: en ? 'The public URL reaches a sign-in page. Access to school records requires an account.' : 'Alamat publik membuka halaman masuk. Data sekolah memerlukan akun.',
-      outcome: en ? 'Teachers can distinguish school arrival from lesson attendance. The number of active users has not been verified.'
-        : 'Guru dapat membedakan kehadiran di sekolah dan kehadiran di kelas. Jumlah pengguna aktif belum terverifikasi.',
+      outcome: en ? 'Teachers can compare gate records with attendance for each subject.'
+        : 'Guru dapat membandingkan catatan kedatangan di gerbang dengan kehadiran pada setiap mata pelajaran.',
     },
     ras: {
       problem: en ? 'A loan balance alone cannot show which instalment is due or how a repayment affects the cash report.'
@@ -106,8 +106,8 @@ export function cases(en) {
       challenge: en ? 'Changing instructor and class workflows requires coordinated schema changes and careful deployment.' : 'Perubahan alur instruktur dan kelas menuntut penyesuaian skema database serta deployment yang terkoordinasi.',
       decision: en ? 'Versioned migrations and seeders support repeatable schema setup. Composer manages PHP dependencies and Vite builds frontend assets.' : 'Migration dan seeder berversi membantu penyiapan skema yang konsisten. Composer mengelola dependensi PHP dan Vite membangun aset frontend.',
       security: en ? 'Private repository. Routes use session authentication, role middleware and throttling for login and registration. No internal configuration or operational data is displayed.' : 'Repositori privat. Rute memakai autentikasi sesi, middleware peran, dan pembatasan permintaan untuk login serta registrasi. Konfigurasi dan data internal tidak ditampilkan.',
-      tests: en ? 'Source, migrations and routes were inspected. No claim about production user counts or a passing full test suite is made.' : 'Source, migration, dan rute diperiksa. Jumlah pengguna produksi dan hasil seluruh rangkaian tes belum dapat diklaim.',
-      deployment: en ? 'Deployed to an Ubuntu VPS with Nginx, PHP-FPM, virtual host, permissions and environment configuration.' : 'Deployment pada VPS Ubuntu menggunakan Nginx, PHP-FPM, virtual host, permission, dan konfigurasi environment.',
+      tests: en ? 'I performed functional testing and investigated issues when features behaved differently than expected.' : 'Saya melakukan pengujian fungsional dan menelusuri penyebab masalah saat fitur tidak berjalan sesuai harapan.',
+      deployment: en ? 'I assisted the team with deployment. The application runs on an Ubuntu VPS with Nginx and PHP-FPM.' : 'Saya membantu tim dalam proses deployment aplikasi ke VPS Ubuntu dengan Nginx dan PHP-FPM.',
       outcome: en ? 'The workspace brings instructor activities and mentor class management into one application. The public image is an illustrative local preview with synthetic data.' : 'Kegiatan instruktur dan pengelolaan kelas mentor berada dalam satu aplikasi. Gambar publik merupakan pratinjau ilustratif lokal dengan data sintetis.',
     },
     'profil-ras': {

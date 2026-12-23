@@ -31,7 +31,19 @@ def exercise(browser,w,h):
         assert ROLE in page.title()
         assert not re.search(r'node\.js|ubuntu|linux|nginx',page.locator('#skills').text_content(),re.I)
         assert page.locator('#skills .skills-item').count()==14
-        expect(page.locator('#experience-afbenesia .work-role')).to_have_text('Web Developer (Intern)' if en else 'Web Developer (Magang)')
+        expect(page.locator('#experience-taat .work-role')).to_have_text('Web Developer & IT Educator (Intern)' if en else 'Web Developer & IT Educator (Magang)')
+        expect(page.locator('#experience-afbenesia .work-role')).to_have_text('Software Development Intern')
+        expect(page.locator('#experience-afbenesia .work-summary')).to_contain_text('CRUD')
+        expect(page.locator('#experience-taat .work-details')).to_contain_text('RBAC')
+        expect(page.locator('.school-scale')).to_contain_text('1,200 students and 50 teachers' if en else '1.200 siswa dan 50 guru')
+        for section in ('#home', '#footer'):
+            expect(page.locator(section + ' [aria-label="GitHub"]')).to_have_attribute('href', 'https://github.com/abisuryoN')
+            expect(page.locator(section + ' [aria-label="LinkedIn"]')).to_have_attribute('href', 'https://www.linkedin.com/in/abisuryonegoro/')
+        if en:
+            expect(page.locator('.expertise strong')).to_have_text([
+                'Backend Development', 'CRUD Operations', 'Database Management',
+                'Role-Based Access Control (RBAC)', 'Functional Testing', 'Debugging',
+            ])
         expect(page.locator('#experience-ras .work-role')).to_have_text('Web Developer (Project-based)' if en else 'Web Developer (Berbasis Proyek)')
         with page.expect_download() as event:
             activate(page.locator('.hero-cv'))

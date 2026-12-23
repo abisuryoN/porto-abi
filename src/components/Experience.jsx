@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Plane, Plus } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '../context/LanguageContext'
 import { pathFor } from '../data/projectsData'
 import PhotoLightbox from './PhotoLightbox'
 
@@ -19,7 +20,6 @@ function TeachingStats({ en }) {
       <div className="school-scale">
         <strong>{en ? 'School size' : 'Skala sekolah'}</strong>
         <p>{en ? 'About 1,200 students and 50 teachers.' : 'Sekitar 1.200 siswa dan 50 guru.'}</p>
-        <p>{en ? 'Active app usage is unverified.' : 'Pengguna aktif aplikasi belum terverifikasi.'}</p>
       </div>
     </figcaption>
   </figure>
@@ -38,7 +38,7 @@ function Milestone({ en, slug, org, logo, period, role, visual, children, extra,
     <div className="work-entry">
       <article>
         <header>
-          <img className={'work-logo work-logo--' + logo} src={'/images/experience/' + logo + (logo === 'afbenesia' ? '.svg' : '.webp')}
+          <img className={'work-logo work-logo--' + logo} src={logo === 'afbenesia' ? '/images/afbnesia.png' : '/images/experience/' + logo + '.webp'}
             alt="" loading="lazy" fetchPriority="low" width="64" height="64"/>
           <div>
             <p className="work-date">{period}</p>
@@ -67,6 +67,7 @@ function Milestone({ en, slug, org, logo, period, role, visual, children, extra,
 }
 
 export function Experience({ en }) {
+  const { t } = useLanguage()
   const timelineRef = useRef(null)
   useLayoutEffect(() => {
     const timeline = timelineRef.current
@@ -119,6 +120,7 @@ export function Experience({ en }) {
         <nav className="quick-links" aria-label={en ? 'More sections' : 'Bagian lainnya'}>
           <a href="#projects">{en ? 'Projects' : 'Proyek'}</a>
           <a href="#skills">{en ? 'Skills' : 'Kemampuan'}</a>
+          <a href="#certifications">{t.nav.certifications}</a>
           <a href="#education">{en ? 'Education' : 'Pendidikan'}</a>
         </nav>
       </header>
@@ -127,28 +129,28 @@ export function Experience({ en }) {
         <ol className="work-list">
         <Milestone en={en} slug="taat" org="SMAN 1 Tajurhalang" logo="sman"
           period={en ? 'August – December 2026' : 'Agustus – Desember 2026'}
-          role={en ? "IT Teacher & Web Developer Intern" : "Guru IT & Web Developer (Magang)"}
+          role={en ? 'Web Developer & IT Educator (Intern)' : 'Web Developer & IT Educator (Magang)'}
           visual={<TeachingStats en={en}/>}
-          points={en ? ['Haversine distance check', 'Adjustable gate radius', 'Class reports']
-            : ['Hitung jarak Haversine', 'Atur radius gerbang', 'Rekap per kelas']}
+          points={en ? ['Role-based access control (RBAC)', 'Student, teacher and class records', 'Attendance summaries']
+            : ['Hak akses per peran (RBAC)', 'Data siswa, guru, dan kelas', 'Rekap kehadiran']}
           extra={en
-            ? 'At the gate, TAAT uses the Haversine formula to check distance against a configurable radius. I also built tools to manage student, teacher and class records and attendance summaries.'
-            : 'Di gerbang, TAAT menghitung jarak dengan rumus Haversine dan membandingkannya dengan radius yang dapat diatur. Saya juga mengembangkan pengelolaan siswa, guru, kelas, dan rekap kehadiran.'}>
-          {en ? <>I built TAAT with <strong>QR codes that rotate every 30 seconds</strong>, location checks and subject attendance. In class, I taught HTML, CSS and JavaScript.</>
-            : <>Saya mengembangkan TAAT dengan <strong>QR dinamis setiap 30 detik</strong>, validasi lokasi, dan presensi per mata pelajaran. Di kelas, saya mengajar HTML, CSS, dan JavaScript.</>}
+            ? 'TAAT checks the distance to the gate using the Haversine formula. I implemented role-based access control (RBAC), tools to manage student, teacher and class records, and attendance reports.'
+            : 'TAAT menghitung jarak ke gerbang dengan rumus Haversine. Saya menerapkan kontrol akses berbasis peran (RBAC), membuat fitur pengelolaan data siswa, guru, dan kelas, serta menyusun rekap kehadiran.'}>
+          {en ? <>I built <strong>TAAT</strong> with Laravel and MySQL. It checks a dynamic QR code and the student’s location against the school radius, then tracks attendance separately for each subject. I also taught HTML, CSS and JavaScript.</>
+            : <>Saya membangun sistem absensi <strong>TAAT</strong> dengan Laravel dan MySQL. Sistem ini memeriksa QR dinamis dan radius lokasi siswa serta mencatat kehadiran per mata pelajaran. Saya juga mengajar HTML, CSS, dan JavaScript.</>}
         </Milestone>
         <Milestone en={en} slug="afbenesia" org="Afbenesia — PT Afbe Cahaya Kreatif" logo="afbenesia"
           period={en ? 'August – December 2026 · Remote' : 'Agustus – Desember 2026 · Remote'}
-          role={en ? 'Web Developer (Intern)' : 'Web Developer (Magang)'}
-          points={en ? ['MySQL migrations and seeders', 'Vite asset builds']
-            : ['Migrasi dan seeder MySQL', 'Build aset via Vite']}
+          role="Software Development Intern"
+          points={en ? ['MySQL schema, migrations and seeders', 'Functional testing and troubleshooting', 'Deployment support']
+            : ['Skema, migration, dan seeder MySQL', 'Pengujian fungsional dan penelusuran bug', 'Membantu proses deployment']}
           visual={<figure className="work-dashboard"><PhotoLightbox en={en} src="/images/projects/afbenesia.webp" width={1280} height={800}
             alt={en ? 'Illustrative instructor home screen with demo data' : 'Pratinjau beranda instruktur dengan data demo'}/>
             <figcaption>{en ? 'Blade interface preview · Synthetic data' : 'Pratinjau antarmuka Blade · Data sintetis'}</figcaption></figure>}
-          extra={en ? 'I worked with MySQL migrations and seeders, Composer, Vite and Node.js. Deployment used an Ubuntu VPS with Nginx, PHP-FPM, virtual host, permissions and environment configuration.'
-            : 'Saya mengelola migration dan seeder MySQL, Composer, Vite, dan Node.js. Deployment memakai VPS Ubuntu, Nginx, PHP-FPM, virtual host, permission, dan konfigurasi environment.'}>
-          {en ? <>I developed and deployed <strong>Ruang Instruktur</strong> with Laravel and PHP for mentor classes and learning activities.</>
-            : <>Saya mengembangkan dan melakukan deployment <strong>Ruang Instruktur</strong> dengan Laravel dan PHP untuk kelas mentor serta kegiatan pembelajaran.</>}
+          extra={en ? 'I worked on the MySQL schema, wrote migrations and seeders, performed functional testing and investigated bugs. I also assisted the team with deployment.'
+            : 'Saya ikut merancang struktur database MySQL, menulis migration dan seeder, melakukan pengujian fungsional, serta menelusuri penyebab bug. Saya juga membantu tim dalam proses deployment.'}>
+          {en ? <>I contributed to <strong>Ruang Instruktur</strong> using Laravel and PHP. I developed backend functions and CRUD operations for instructor and mentor class data.</>
+            : <>Saya berkontribusi pada pengembangan <strong>Ruang Instruktur</strong> dengan Laravel dan PHP. Saya membuat fungsi backend dan operasi CRUD untuk data instruktur dan kelas mentor.</>}
         </Milestone>
         <Milestone en={en} slug="ras" org="Koperasi Raya Abadi Saudara" logo="ras"
           period={en ? 'January – March 2026' : 'Januari – Maret 2026'}
@@ -174,20 +176,18 @@ export function Experience({ en }) {
 
 export function Expertise({ en, items }) {
   const topics = [
-    [en ? 'Backend Engineering' : 'Rekayasa backend', en ? 'PHP, Laravel and CodeIgniter 4 for attendance, finance and instructor workflows' : 'PHP, Laravel, dan CodeIgniter 4 untuk alur absensi, keuangan, dan instruktur', 0],
-    [en ? 'Frontend Engineering' : 'Rekayasa frontend', en ? 'JavaScript, React and Vite for the FollowCheck interface' : 'JavaScript, React, dan Vite untuk antarmuka FollowCheck', 2],
-    [en ? 'Database Engineering' : 'Rekayasa basis data', en ? 'MySQL joins, schema design, versioned migrations and seeders' : 'Join MySQL, desain skema, migration berversi, dan seeder', 1],
-    [en ? 'Software Architecture' : 'Arsitektur perangkat lunak', en ? 'Queued jobs and a separate text comparison service' : 'Antrean job dan layanan terpisah untuk perbandingan teks', 3],
-    [en ? 'API Development' : 'Pengembangan API', en ? 'PHP endpoints for feedback and session checks' : 'Endpoint PHP untuk umpan balik dan pemeriksaan sesi', 2],
-    [en ? 'Security & Authentication' : 'Keamanan dan autentikasi', en ? 'Role middleware and single-use QR tokens' : 'Middleware peran dan token QR sekali pakai', 0],
-    [en ? 'Testing & Quality Assurance' : 'Pengujian dan jaminan mutu', en ? 'Functional testing and automated checks for ZIP parsing and duplicate accounts' : 'Pengujian fungsional dan tes otomatis pembacaan ZIP serta duplikasi akun', 2],
-    [en ? 'Version Control & Deployment' : 'Kontrol versi dan deployment', en ? 'Git, GitHub, Composer, PHP-FPM and virtual host setup' : 'Git, GitHub, Composer, PHP-FPM, dan konfigurasi virtual host', 4],
+    [en ? 'Backend Development' : 'Pengembangan backend', en ? 'PHP, Laravel and CodeIgniter 4 for attendance and finance applications' : 'PHP, Laravel, dan CodeIgniter 4 untuk aplikasi absensi dan keuangan', 'taat'],
+    [en ? 'CRUD Operations' : 'Operasi CRUD', en ? 'Creating, reading, updating and deleting instructor data' : 'Menambah, membaca, mengubah, dan menghapus data instruktur', 'afbenesia'],
+    [en ? 'Database Management' : 'Pengelolaan basis data', en ? 'MySQL table design and transactions for loan repayments' : 'Perancangan tabel dan transaksi MySQL untuk pembayaran angsuran', 'ras'],
+    [en ? 'Role-Based Access Control (RBAC)' : 'Kontrol akses berbasis peran (RBAC)', en ? 'Laravel middleware to check account roles before granting access' : 'Pemeriksaan peran pengguna melalui middleware Laravel', 'taat'],
+    [en ? 'Functional Testing' : 'Pengujian fungsional', en ? 'Checking application features against expected behaviour' : 'Pengujian fitur aplikasi berdasarkan alur penggunaan yang diharapkan', 'afbenesia'],
+    ['Debugging', en ? 'Tracing errors found during feature testing' : 'Penelusuran penyebab kesalahan yang ditemukan saat menguji fitur', 'afbenesia'],
   ]
   return <details className="expertise">
     <summary>{en ? 'Technical expertise' : 'Keahlian teknis'}</summary>
-    <ul className="skills">{topics.map(([label,desc,i]) => <li key={label}>
+    <ul className="skills">{topics.map(([label,desc,slug]) => <li key={label}>
       <strong>{label}</strong><span>{desc}</span>
-      <a className="text-link" href={pathFor(en,items[i].slug)}>{items[i].short} <ArrowUpRight size={16}/></a>
+      <a className="text-link" href={pathFor(en,slug)}>{items.find(item => item.slug === slug).short} <ArrowUpRight size={16} aria-hidden="true"/></a>
     </li>)}</ul>
   </details>
 }

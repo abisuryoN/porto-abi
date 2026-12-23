@@ -62,7 +62,8 @@ def visit_home(p, w):
     expect(p.locator("#home .social-link")).to_have_count(4)
     expect(p.locator("#lab")).to_have_count(0)
     assert p.locator("main > section[id]").evaluate_all("els=>els.slice(0,4).map(el=>el.id)") == ["home", "about", "experience", "projects"]
-    expect(p.locator(".expertise li")).to_have_count(8)
+    expect(p.locator(".expertise li")).to_have_count(6)
+    expect(p.locator("#skills + #certifications .cert-card")).to_have_count(4)
     expect(p.locator("#cta a[href^='mailto:']")).to_have_count(1)
     expect(p.locator("#cta a[href^='https://wa.me/']")).to_have_count(1)
     expect(p.locator("#teaching img")).to_have_count(0)
@@ -214,7 +215,7 @@ def check_size(size):
             for prefix in ("","/en"):
                 assert p.goto(BASE+prefix+path).ok
                 check_page(p)
-                expect(p.locator(".case-story .case-section")).to_have_count(3)
+                expect(p.locator(".case-body .case-chapter")).to_have_count(4)
                 expect(p.locator(".case-navigation a")).to_have_count(2)
                 expect(p.locator(".case-diagram")).to_have_count(1)
                 assert p.locator(".case-erd").count() == (0 if "profil-ras" in path or "followcheck" in path else 1)

@@ -32,11 +32,12 @@ export default function Navbar({ slug }) {
   const secondary = [
     ['#experience', en ? 'Experience' : 'Pengalaman'],
     ['#skills', t.nav.skills],
+    ['#certifications', t.nav.certifications],
     ['#teaching', t.nav.teaching],
     ['#education', t.nav.education],
     ['#cta', t.nav.contact],
   ];
-  const section = ['#experience', '#skills', '#education'].includes(active) ? '#about' : active;
+  const section = ['#experience', '#skills', '#certifications', '#education'].includes(active) ? '#about' : active;
   const primary = ['#teaching', '#cta'].includes(section) ? '#about' : section;
   const headerRef = useRef(null);
   const revealRef = useRef(null);

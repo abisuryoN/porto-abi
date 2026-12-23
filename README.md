@@ -90,6 +90,14 @@ python3 -B tests/compare.py
 - CV berada di public/images/cv. Perbarui berkas PDF bila periode atau informasi pribadi berubah.
 - File HTML berbahasa, metadata, JSON-LD dan sitemap dibuat oleh scripts/prerender.mjs dan src/data/metadata.js. Periksa hasil akhir lewat preview, karena server pengembangan menggunakan template Vite.
 
+### Sertifikasi dan pelatihan
+
+Tambahkan entri di `src/data/certifications.js` dengan `id` unik, `title`, `issuer`, dan `issued` dalam format `YYYY-MM` atau `YYYY-MM-DD` sesuai dokumen. Gunakan `number` jika ada. Daftar ini juga mengisi JSON-LD di beranda. Label antarmuka kedua bahasa ada di `src/data/translations.js`.
+
+Salin PDF asli yang boleh ditampilkan ke `public/certificates/` tanpa menyunting atau mencetak ulang PDF bertanda tangan elektronik. Ekspor halaman pertama secara terpisah sebagai WebP kecil untuk `thumbnail` dan WebP resolusi lebih tinggi untuk `preview`. Isi ketiga jalur publik, termasuk `pdf`, setelah berkas tersedia. Untuk sertifikat berupa gambar, isi `originalImage` dengan nama file asli sesuai kapitalisasi serta `imageSize` dan `thumbnailSize` dengan ukuran masing-masing aset. Tanpa berkas, kartu tetap menampilkan data pelatihan. Isi `verificationUrl` hanya dengan alamat resmi untuk kredensial tersebut.
+
+Jalankan `python3 -B tests/certifications.py` dengan Chrome dan WebKit saat preview lokal berjalan. Tes membuka kartu, memeriksa navigasi keyboard, kedua bahasa, animasi, dan membandingkan isi PDF yang disajikan dengan salinan di `public/`.
+
 ## Deployment
 
 Hosting yang dituju tetap Vercel dengan domain www.abisuryo.web.id. Gunakan perintah build `npm run build` agar prerender berjalan. Pilih direktori keluaran `dist`. Pertahankan domain, DNS, verifikasi Search Console dan integrasi Git yang ada. Setelan header berada di vercel.json. File dan direktori statis menangani seluruh rute tanpa aturan rewrite global.

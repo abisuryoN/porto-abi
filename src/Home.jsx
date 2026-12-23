@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import Projects from './components/Projects'
 import { Experience, Expertise } from './components/Experience'
 import Skills from './components/Skills'
+import Certifications from './components/Certifications'
 import About from './components/About'
 import Education from './components/Education'
 import TeachingBook from './components/TeachingBook'
@@ -39,6 +40,7 @@ export default function Home({ en, items }) {
     <Projects en={en} items={items}/>
     <SectionWave/>
     <Skills><Expertise en={en} items={items}/></Skills>
+    <Certifications/>
     <SectionWave color="#141414"/>
     <TeachingBook/>
     <SectionWave/>

@@ -24,6 +24,7 @@ export const translations = {
       about: 'Tentang',
       education: 'Pendidikan',
       skills: 'Kemampuan',
+      certifications: 'Sertifikasi',
       teaching: 'Mengajar',
       projects: 'Proyek',
       cv: 'CV',
@@ -50,25 +51,20 @@ export const translations = {
       ctaPrimary: 'Lihat proyek',
       ctaSecondary: 'Unduh CV',
       cvHref: cv,
-      socials: [
-        socials[0],
-        { label: 'Email', icon: 'email', href: 'mailto:suryonegoro2006@gmail.com' },
-        { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
-        { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' }
-      ]
+      socials: [socials.github, socials.email, socials.whatsapp, socials.linkedin]
     },
     about: {
       title: 'Halo, saya Abi.',
-      dateLine: 'Bogor, November 2026',
+      dateLine: 'Bogor, Desember 2026',
       paragraphs: [
-        'Saya Abi Suryo Negoro, mahasiswa semester 7 Teknik Informatika di Universitas Indraprasta PGRI (Unindra), berasal dari Kalisuren, Tajurhalang, Kabupaten Bogor.',
-        'Saya memiliki ketertarikan pada pengembangan aplikasi web, khususnya backend development. Dalam proses pengembangan, saya banyak menggunakan PHP, Laravel, CodeIgniter 4, JavaScript, React.js, dan MySQL.',
-        'Saya juga memiliki pengalaman mengajar Teknologi Informatika di SMA Negeri 1 Tajurhalang. Pengalaman tersebut memberikan kesempatan bagi saya untuk berbagi pengetahuan, menyampaikan materi teknologi, serta membimbing siswa dalam mempelajari dasar pengembangan web.',
-        'Saat ini, saya terus mengembangkan kemampuan di bidang web development, membangun berbagai proyek seperti Sistem Informasi Absensi TAAT (Abi TAAT), dan mempelajari teknologi baru untuk menghasilkan solusi digital yang bermanfaat.',
-        'Saya percaya bahwa proses belajar dan berkembang merupakan bagian penting dari perjalanan seorang developer.'
+        'Saya Abi Suryo Negoro, mahasiswa semester 7 Teknik Informatika di Universitas Indraprasta PGRI (Unindra). Saya mengembangkan backend aplikasi web dengan PHP, Laravel, dan CodeIgniter 4.',
+        'Saat magang di SMAN 1 Tajurhalang, saya mengembangkan TAAT. Sistem ini membedakan catatan kedatangan siswa di gerbang sekolah dari kehadiran mereka di setiap mata pelajaran.',
+        'Di Afbenesia, saya ikut mengembangkan backend Ruang Instruktur dengan Laravel. Saya membuat fungsi CRUD, menyiapkan migration dan seeder MySQL, serta menguji fitur aplikasi.',
+        'Untuk Koperasi Raya Abadi Saudara, saya merancang tabel MySQL untuk simpan pinjam. Setiap pembayaran angsuran harus memperbarui saldo pinjaman sekaligus catatan kas.',
+        'Saya juga mengajar HTML, CSS, dan JavaScript kepada sekitar 300 siswa di tujuh kelas SMAN 1 Tajurhalang. Di kelas, saya menguraikan cara kerja halaman web menjadi langkah-langkah yang bisa langsung dicoba siswa.'
       ],
       indexLabel: 'Isi surat',
-      index: ['Siapa saya', 'Fokus & teknologi', 'Pengalaman mengajar', 'Yang sedang berjalan', 'Cara saya belajar'],
+      index: ['Tentang saya', 'Absensi sekolah', 'Ruang Instruktur', 'Keuangan koperasi', 'Mengajar'],
       portraitAlt: `Foto profil Abi Suryo Negoro, ${role}`,
       signature: 'Abi Suryo Negoro',
       signRole: role,
@@ -104,6 +100,22 @@ export const translations = {
         tool: 'Perkakas'
       },
       items: skillItems
+    },
+    certifications: {
+      title: 'Sertifikasi & Pelatihan',
+      issuer: 'Penerbit',
+      date: 'Tanggal terbit',
+      number: 'Nomor sertifikat',
+      ndeCode: 'Kode NDE Pemprov Jawa Barat',
+      signed: 'Dokumen ini ditandatangani secara elektronik.',
+      preview: 'Pratinjau sertifikat',
+      unavailable: 'Dokumen belum tersedia.',
+      pdf: 'Lihat PDF Asli',
+      image: 'Lihat Sertifikat',
+      supportedBy: 'Didukung oleh',
+      verify: 'Verifikasi',
+      close: 'Tutup detail sertifikat',
+      newTab: 'Buka di tab baru',
     },
     teaching: {
       title: 'Dokumentasi Mengajar',
@@ -146,7 +158,7 @@ export const translations = {
     },
     cta: {
       title: 'Mari Terhubung.',
-      intro: `Saya Abi Suryo Negoro, ${role} yang tertarik pada pengembangan aplikasi web dan solusi digital. Terbuka untuk peluang kerja, kolaborasi proyek, dan diskusi seputar teknologi.`,
+      intro: `Saya Abi Suryo Negoro, ${role} di Bogor. Saya terbuka untuk peluang kerja dan kolaborasi dalam pengembangan aplikasi web.`,
       ask: 'Punya ide atau ingin bekerja sama? Hubungi saya melalui email atau WhatsApp.',
       email: 'Kirim Email',
       emailHref: 'mailto:suryonegoro2006@gmail.com?subject=Kolaborasi%20dan%20Peluang%20Kerja',
@@ -162,11 +174,7 @@ export const translations = {
         { label: '+62 857 1963 0624', href: 'tel:+6285719630624', icon: 'phone' },
         { label: 'Kalisuren, Tajurhalang, Bogor', href: 'https://maps.google.com/?q=Kalisuren,Tajurhalang,Bogor', icon: 'pin' }
       ],
-      socials: [
-        socials[0],
-        { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
-        { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' }
-      ],
+      socials: [socials.github, socials.whatsapp, socials.linkedin],
       copyright: '© 2026 Abi Suryo Negoro. Hak cipta dilindungi.',
       stampAlt: 'Foto dokumentasi kegiatan mengajar'
     },
@@ -181,6 +189,7 @@ export const translations = {
       about: 'About',
       education: 'Education',
       skills: 'Skills',
+      certifications: 'Certifications',
       teaching: 'Teaching',
       projects: 'Projects',
       cv: 'CV',
@@ -207,25 +216,20 @@ export const translations = {
       ctaPrimary: 'Explore Projects',
       ctaSecondary: 'Download CV',
       cvHref: cv,
-      socials: [
-        socials[0],
-        { label: 'Email', icon: 'email', href: 'mailto:suryonegoro2006@gmail.com' },
-        { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
-        { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' }
-      ]
+      socials: [socials.github, socials.email, socials.whatsapp, socials.linkedin]
     },
     about: {
       title: 'Hello, I\'m Abi.',
-      dateLine: 'Bogor, November 2026',
+      dateLine: 'Bogor, December 2026',
       paragraphs: [
-        'I am Abi Suryo Negoro, a 7th-semester Informatics Engineering student at Universitas Indraprasta PGRI (Unindra), originally from Kalisuren, Tajurhalang, Bogor Regency.',
-        'I am drawn to web application development, especially backend development. In practice that means PHP, Laravel, CodeIgniter 4, JavaScript, React.js, and MySQL.',
-        'I also have experience teaching Informatics Technology at SMA Negeri 1 Tajurhalang. That gave me the chance to share what I know, explain technology to a class, and guide students through the basics of web development.',
-        'Right now I keep developing my web development skills, building projects such as the TAAT School Attendance Information System (Abi TAAT), and learning new technologies to produce digital solutions that are actually useful.',
-        'I believe learning and improving are an essential part of the journey of a developer.'
+        'I’m Abi Suryo Negoro, a seventh-semester Informatics Engineering student at Universitas Indraprasta PGRI (Unindra). I build web application backends with PHP, Laravel and CodeIgniter 4.',
+        'During my internship at SMAN 1 Tajurhalang, I built TAAT. The system records arrival at the school gate separately from attendance in each subject.',
+        'At Afbenesia, I worked on the Laravel backend for Ruang Instruktur. I wrote CRUD operations, prepared MySQL migrations and seeders, and tested how the features worked.',
+        'For Koperasi Raya Abadi Saudara, I designed the MySQL tables for savings and loans. Each instalment needed to update both the loan balance and the cash ledger.',
+        'I also taught HTML, CSS and JavaScript to about 300 students across seven classes at SMAN 1 Tajurhalang. Teaching meant breaking down how a web page works into steps students could try themselves.'
       ],
       indexLabel: 'In this letter',
-      index: ['Who I am', 'Focus & tools', 'Teaching experience', 'What I am building', 'How I learn'],
+      index: ['About me', 'School attendance', 'Ruang Instruktur', 'Cooperative finances', 'Teaching'],
       portraitAlt: `Profile photo of Abi Suryo Negoro, ${role}`,
       signature: 'Abi Suryo Negoro',
       signRole: role,
@@ -262,6 +266,22 @@ export const translations = {
       },
       items: skillItems
     },
+    certifications: {
+      title: 'Certifications & Training',
+      issuer: 'Issued by',
+      date: 'Issue date',
+      number: 'Certificate number',
+      ndeCode: 'West Java NDE document code',
+      signed: 'This document was signed electronically.',
+      preview: 'Certificate preview',
+      unavailable: 'Document not yet available.',
+      pdf: 'View Original PDF',
+      image: 'View Certificate',
+      supportedBy: 'Supported by',
+      verify: 'Verify',
+      close: 'Close certificate details',
+      newTab: 'Opens in a new tab',
+    },
     teaching: {
       title: 'Teaching Documentation',
       desc: 'Teaching experience: Informatics Technology, grades XI & XII, SMAN 1 Tajurhalang.',
@@ -294,7 +314,7 @@ export const translations = {
     },
     projects: {
       title: 'Project Portfolio',
-      subtitle: 'Six projects covering school attendance, cooperative finance, follower analysis, assignment review an instructor platform and a company profile.',
+      subtitle: 'Six projects covering school attendance, cooperative finance, follower analysis, assignment review, an instructor platform and a company profile.',
       counterOf: 'of',
       prevLabel: 'Previous project',
       nextLabel: 'Next project',
@@ -303,7 +323,7 @@ export const translations = {
     },
     cta: {
       title: 'Let\'s connect.',
-      intro: `I am Abi Suryo Negoro, a ${role} interested in web applications and digital solutions. Open to job opportunities, project collaborations, and conversations about technology.`,
+      intro: `I am Abi Suryo Negoro, a ${role} based in Bogor. I’m open to job opportunities and collaborations on web applications.`,
       ask: 'Have an idea, or want to work together? Reach me by email or WhatsApp.',
       email: 'Send Email',
       emailHref: 'mailto:suryonegoro2006@gmail.com?subject=Kolaborasi%20dan%20Peluang%20Kerja',
@@ -319,11 +339,7 @@ export const translations = {
         { label: '+62 857 1963 0624', href: 'tel:+6285719630624', icon: 'phone' },
         { label: 'Kalisuren, Tajurhalang, Bogor', href: 'https://maps.google.com/?q=Kalisuren,Tajurhalang,Bogor', icon: 'pin' }
       ],
-      socials: [
-        socials[0],
-        { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/6285719630624' },
-        { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/abi-suryo-negoro-76b83b342/' }
-      ],
+      socials: [socials.github, socials.whatsapp, socials.linkedin],
       copyright: '© 2026 Abi Suryo Negoro. All rights reserved.',
       stampAlt: 'Documentation photo from the teaching period'
     },
